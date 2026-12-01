@@ -463,13 +463,15 @@ async function main() {
                 .filter((el) => el.getBoundingClientRect().right > 376)
                 .slice(-3)
                 .map((el) => `${el.tagName.toLowerCase()}.${el.className} (${Math.round(el.getBoundingClientRect().right)} px)`);
-            return { width: rect.width, scroll: document.documentElement.scrollWidth, wide };
+            return { width: rect.width, screen: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, wide };
         });
         await tab.waitForTimeout(400);
         await tab.screenshot({ path: path.join(SHOTS, "mobile.png") });
         await mobile.close();
-        assert(box.width === 375, `largeur du menu : ${box.width} ; dépassent : ${box.wide.join(", ")}`);
-        assert(box.scroll <= 375, `largeur de page : ${box.scroll}`);
+        // La largeur de référence est celle de la fenêtre de mise en page : selon le moteur,
+        // elle peut différer de quelques pixels de la largeur demandée.
+        assert(box.width === box.screen, `largeur du menu : ${box.width} pour ${box.screen} ; dépassent : ${box.wide.join(", ")}`);
+        assert(box.scroll <= box.screen, `largeur de page : ${box.scroll} pour ${box.screen}`);
     });
     await test("menu en anglais : chargement du fichier de langue", async () => {
         const tab = await open(context, base);
