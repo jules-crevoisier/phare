@@ -459,10 +459,21 @@ async function main() {
         const box = await tab.evaluate(() => {
             const rect = document.getElementById("asw-widget-host").shadowRoot.querySelector(".panel").getBoundingClientRect();
             // Éléments de la page qui dépassent l'écran, pour expliquer un éventuel échec.
-            const wide = Array.from(document.body.querySelectorAll("*"))
-                .filter((el) => el.getBoundingClientRect().right > 376)
-                .slice(-3)
-                .map((el) => `${el.tagName.toLowerCase()}.${el.className} (${Math.round(el.getBoundingClientRect().right)} px)`);
+            const limit = document.documentElement.clientWidth + 1;
+            const wide = [];
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+            while (walker.nextNode() && wide.length < 4) {
+                const node = walker.currentNode;
+                if (node.parentElement?.closest(".carousel .slides, #asw-widget-host")) {
+                    continue;
+                }
+                const range = document.createRange();
+                range.selectNodeContents(node);
+                const right = node.nodeType === 1 ? node.getBoundingClientRect().right : range.getBoundingClientRect().right;
+                if (right > limit) {
+                    wide.push(`${node.nodeType === 1 ? node.tagName.toLowerCase() + "." + node.className : "« " + node.textContent.trim().slice(0, 30) + " »"} (${Math.round(right)} px)`);
+                }
+            }
             return { width: rect.width, screen: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, wide };
         });
         await tab.waitForTimeout(400);
