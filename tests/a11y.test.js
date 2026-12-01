@@ -145,9 +145,9 @@ async function main() {
     });
 
     console.log("\nClavier");
-    await test("Alt+Maj+A ouvre le menu et place le focus sur son titre", async () => {
+    await test("Ctrl+Alt+A ouvre le menu et place le focus sur son titre", async () => {
         const tab = await open(context, base);
-        await tab.keyboard.press("Alt+Shift+KeyA");
+        await tab.keyboard.press("Control+Alt+KeyA");
         const focused = await tab.evaluate(() => document.getElementById("asw-widget-host").shadowRoot.activeElement?.id);
         await tab.close();
         assert(focused === "asw-title", `focus sur ${focused}`);

@@ -19,7 +19,7 @@ export interface Config {
     color: string;
     /** Lien vers la déclaration d'accessibilité du site. */
     statementUrl: string;
-    /** Raccourci clavier d'ouverture, au format "Alt+Shift+A". Vide pour désactiver. */
+    /** Raccourci clavier d'ouverture, au format "Ctrl+Alt+A". Vide pour désactiver. */
     shortcut: string;
     /** Service de traduction de la page. */
     translateProvider: TranslateProvider;
@@ -44,7 +44,7 @@ export const config: Config = {
     size: 56,
     color: "#1d4ed8",
     statementUrl: "",
-    shortcut: "Alt+Shift+A",
+    shortcut: "Ctrl+Alt+A",
     translateProvider: "google",
     translateUrl: "",
     translateKey: "",

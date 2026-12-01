@@ -171,7 +171,8 @@ export function loadState(): void {
     const stored = read();
     manual = stored?.manual ?? {};
     profiles = (stored?.profiles ?? []).filter((id) => PROFILES[id]);
-    prefs = stored?.prefs ?? {};
+    // Le bouton masqué ne l'est que jusqu'au prochain chargement de page : jamais mémorisé.
+    prefs = { ...stored?.prefs, hidden: false };
     effective = compute();
 }
 
@@ -215,7 +216,7 @@ function read(): Stored | null {
 /** Écrit le stockage local ; un stockage bloqué n'empêche pas le widget de marcher. */
 function save(): void {
     try {
-        const data: Stored = { v: 3, manual, profiles, prefs };
+        const data: Stored = { v: 3, manual, profiles, prefs: { ...prefs, hidden: undefined } };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch {
         // Navigation privée ou stockage plein : les réglages durent le temps de la page.

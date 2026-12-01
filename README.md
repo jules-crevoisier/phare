@@ -37,7 +37,7 @@ Par attribut `data-asw-*` sur la balise script, ou par `window.SiennaConfig = { 
 | `data-asw-size` | `size` | `56` | Diamètre du bouton (40 à 96) |
 | `data-asw-color` | `color` | `#1d4ed8` | Couleur principale. Le texte posé dessus passe seul en blanc ou en noir pour rester lisible |
 | `data-asw-statement` | `statementUrl` | — | Lien vers la déclaration d'accessibilité |
-| `data-asw-shortcut` | `shortcut` | `Alt+Shift+A` | Raccourci d'ouverture. Vide pour le désactiver |
+| `data-asw-shortcut` | `shortcut` | `Ctrl+Alt+A` | Raccourci d'ouverture. Vide pour le désactiver. Évitez Alt+Maj, qui change la disposition du clavier sous Windows |
 | `data-asw-translate` | `translateProvider` | `google` | `google`, `libretranslate`, `endpoint` ou `off` |
 | `data-asw-translate-url` | `translateUrl` | — | Adresse du service de traduction |
 | `data-asw-translate-key` | `translateKey` | — | Clé d'API éventuelle |
@@ -59,7 +59,7 @@ Par attribut `data-asw-*` sur la balise script, ou par `window.SiennaConfig = { 
 
 **Traduction de la page** : voir plus bas.
 
-**Préférences** : langue du menu (50 langues), position du bouton, menu agrandi, bouton masquable (il revient avec le raccourci).
+**Préférences** : langue du menu (50 langues), position du bouton, menu agrandi, bouton masquable (il revient au rechargement de la page ou avec le raccourci).
 
 Les choix du visiteur restent dans son navigateur (`localStorage`), pour chaque site.
 

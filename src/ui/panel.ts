@@ -488,7 +488,7 @@ function buildPreferences(): HTMLElement {
             announce(`${t("Button hidden. Press")} ${shortcutLabel()} ${t("to show it again.")}`);
         });
         card.append(h("div", { class: "row" },
-            h("span", { class: "row-label" }, h("small", {}, `${t("Bring it back with")} ${shortcutLabel()}`)),
+            h("span", { class: "row-label" }, h("small", {}, `${t("It comes back when the page reloads, or with")} ${shortcutLabel()}`)),
             hide
         ));
     }
@@ -742,7 +742,7 @@ function onOutside(event: PointerEvent): void {
  * @returns true si c'est le raccourci
  */
 function matchesShortcut(event: KeyboardEvent): boolean {
-    if (!config.shortcut) {
+    if (!config.shortcut || isEditable(event.target)) {
         return false;
     }
     const parts = config.shortcut.toLowerCase().split("+").map((part) => part.trim());
@@ -753,6 +753,18 @@ function matchesShortcut(event: KeyboardEvent): boolean {
         && event.shiftKey === parts.includes("shift")
         && event.ctrlKey === parts.includes("ctrl")
         && event.metaKey === parts.includes("meta");
+}
+
+/**
+ * Indique si la touche part d'un champ de saisie : on n'y intercepte rien,
+ * car Ctrl+Alt correspond à AltGr sous Windows (ą en polonais, par exemple).
+ *
+ * @param target - Cible de l'événement
+ * @returns true pour un champ de saisie
+ */
+function isEditable(target: EventTarget | null): boolean {
+    return target instanceof HTMLElement
+        && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
 }
 
 /** Raccourci affiché, dans les mots de la langue du menu. */
