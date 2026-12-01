@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <a href="https://jules-crevoisier.github.io/prisme/">Site et documentation</a> ·
-  <a href="https://jules-crevoisier.github.io/prisme/demo/index.html">Démonstration</a> ·
-  <a href="https://jules-crevoisier.github.io/prisme/guide/installation">Installation</a>
+  <a href="https://prisme.srko.fr/">Site et documentation</a> ·
+  <a href="https://prisme.srko.fr/demo/index.html">Démonstration</a> ·
+  <a href="https://prisme.srko.fr/guide/installation">Installation</a>
 </p>
 
 <p align="center">
@@ -47,14 +47,14 @@ Il marche avec du HTML simple, Symfony et Turbo, Angular, React ou Vue. Le menu 
 
 ## Documentation
 
-Tout est sur **[jules-crevoisier.github.io/prisme](https://jules-crevoisier.github.io/prisme/)** :
-[installation](https://jules-crevoisier.github.io/prisme/guide/installation),
-[configuration](https://jules-crevoisier.github.io/prisme/guide/configuration),
-[outils et profils](https://jules-crevoisier.github.io/prisme/guide/fonctions),
-[traduction](https://jules-crevoisier.github.io/prisme/guide/traduction),
-[statistiques](https://jules-crevoisier.github.io/prisme/guide/statistiques),
-[API](https://jules-crevoisier.github.io/prisme/guide/api),
-[accessibilité du widget](https://jules-crevoisier.github.io/prisme/guide/accessibilite).
+Tout est sur **[prisme.srko.fr](https://prisme.srko.fr/)** :
+[installation](https://prisme.srko.fr/guide/installation),
+[configuration](https://prisme.srko.fr/guide/configuration),
+[outils et profils](https://prisme.srko.fr/guide/fonctions),
+[traduction](https://prisme.srko.fr/guide/traduction),
+[statistiques](https://prisme.srko.fr/guide/statistiques),
+[API](https://prisme.srko.fr/guide/api),
+[accessibilité du widget](https://prisme.srko.fr/guide/accessibilite).
 
 ## Développement
 
