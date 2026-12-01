@@ -16,9 +16,8 @@ import {
 import { getDirection, getLanguage, MENU_LANGUAGES, setLanguage, t } from "@/i18n";
 import { speechSupported } from "@/features/speech";
 import { getHeadings, getLandmarks, getLinks, goTo, StructureItem } from "@/features/structure";
-import {
-    getTranslation, onTranslation, restore, translate, translationEnabled, translationLanguages
-} from "@/translate";
+import { translationEnabled } from "@/translate";
+import { buildTranslateButton, closeTranslatePopup, placeTranslateButton } from "./translateButton";
 import { radioGroup, row, section, Sync, switchRow, toggleTile } from "./controls";
 import { icon, iconElement } from "./icons";
 import { getRoot, mountHost } from "./host";
@@ -35,7 +34,6 @@ let syncs: Sync[] = [];
 let open = false;
 let view: "main" | "structure" = "main";
 let unsubscribe: (() => void) | null = null;
-let unsubscribeTranslation: (() => void) | null = null;
 let globalListeners = false;
 
 /** Construit le widget complet dans son Shadow DOM. */
@@ -55,6 +53,9 @@ export function renderUI(): void {
         id: PANEL_ID, class: "panel", role: "dialog", "aria-modal": "true", "aria-labelledby": TITLE_ID, hidden: true
     });
     root.append(launcher, panel, live);
+    if (translationEnabled()) {
+        root.append(...buildTranslateButton(announce, () => closePanel(false)));
+    }
     shadow.prepend(root);
 
     buildPanel();
@@ -65,8 +66,6 @@ export function renderUI(): void {
 
     unsubscribe?.();
     unsubscribe = subscribe(syncAll);
-    unsubscribeTranslation?.();
-    unsubscribeTranslation = onTranslation(() => syncs.forEach((sync) => sync()));
     bindGlobalListeners();
     syncAll();
 }
@@ -80,6 +79,7 @@ export function openPanel(): void {
         updatePrefs({ hidden: false });
         placeWidget();
     }
+    closeTranslatePopup();
     open = true;
     panel.hidden = false;
     launcher.setAttribute("aria-expanded", "true");
@@ -123,7 +123,6 @@ export function togglePanel(): void {
 export function destroyUI(): void {
     setPageInert(false);
     unsubscribe?.();
-    unsubscribeTranslation?.();
     document.removeEventListener("keydown", onDocumentKey, true);
     document.removeEventListener("pointerdown", onOutside, true);
     globalListeners = false;
@@ -217,20 +216,17 @@ function buildFooter(): HTMLElement {
     return h("div", { class: "foot" }, ...items);
 }
 
-/** Vue principale : profils, texte, couleurs, lecture, structure, traduction, préférences. */
+/** Vue principale : réglages du menu en premier, puis profils, texte, couleurs, lecture, structure. */
 function buildMain(): HTMLElement {
     const body = h("div", { class: "body" });
     body.append(
+        buildPreferences(),
         buildProfiles(),
         buildText(),
         buildColors(),
         buildReading(),
         buildNavigation()
     );
-    if (translationEnabled()) {
-        body.append(buildTranslation());
-    }
-    body.append(buildPreferences());
     return body;
 }
 
@@ -374,68 +370,6 @@ function buildNavigation(): HTMLElement {
         panel?.querySelector<HTMLElement>(".back")?.focus();
     });
     return section("Navigation", button);
-}
-
-/** Traduction de la page. */
-function buildTranslation(): HTMLElement {
-    const card = h("div", { class: "card" });
-    const selectId = "asw-translate-select";
-    const select = h("select", { id: selectId, class: "select" });
-    select.append(h("option", { value: "" }, t("Choose a language")));
-    for (const [code, name] of translationLanguages()) {
-        select.append(h("option", { value: code, lang: code }, name));
-    }
-    const go = h("button", { type: "button", class: "btn" }, iconElement("globe"), t("Translate"));
-    const original = h("button", { type: "button", class: "btn ghost", hidden: true }, t("Show original"));
-    const status = h("p", { class: "status" });
-    const bar = h("span");
-    const progress = h("div", { class: "progress", hidden: true, "aria-hidden": "true" }, bar);
-
-    go.addEventListener("click", () => {
-        if (!select.value) {
-            select.focus();
-            announce(t("Choose a language"));
-            return;
-        }
-        announce(t("Translating…"));
-        void translate(select.value);
-    });
-    original.addEventListener("click", () => {
-        void restore().then(() => announce(t("Original text restored")));
-    });
-
-    card.append(
-        h("div", { class: "row" },
-            h("label", { class: "row-label", for: selectId }, iconElement("globe"), t("Translate this page into")),
-            select
-        ),
-        h("div", { class: "row" }, go, original, progress, status)
-    );
-
-    let lastStatus = "";
-    syncs.push(() => {
-        const state = getTranslation();
-        if (state.lang && select.value !== state.lang && state.status !== "idle") {
-            select.value = state.lang;
-        }
-        go.disabled = state.status === "working";
-        original.hidden = !(state.status === "done" || (state.status === "error" && state.done > 0));
-        progress.hidden = !(state.status === "working" && state.total > 0);
-        bar.style.width = state.total ? `${Math.round((state.done / state.total) * 100)}%` : "0";
-        status.className = `status${state.status === "done" ? " ok" : state.status === "error" ? " err" : ""}`;
-        const messages: Record<string, string> = {
-            idle: config.translateProvider === "google" ? t("Automatic translation by Google Translate.") : "",
-            working: t("Translating…"),
-            done: t("Page translated."),
-            error: `${t("Translation failed.")} ${state.error}`
-        };
-        status.textContent = messages[state.status];
-        if (state.status !== lastStatus && (state.status === "done" || state.status === "error")) {
-            announce(messages[state.status]);
-        }
-        lastStatus = state.status;
-    });
-    return section("Translation", card);
 }
 
 /** Préférences du widget lui-même. */
@@ -640,6 +574,7 @@ function placeWidget(): void {
     launcher.className = `launcher ${side}`;
     launcher.hidden = Boolean(prefs.hidden);
     panel.className = `panel ${side}`;
+    placeTranslateButton(side, Boolean(prefs.hidden), prefs.large ? 1.25 : 1);
 }
 
 /** Rend le reste de la page inerte pendant que le dialogue est ouvert. */

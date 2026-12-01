@@ -354,6 +354,38 @@ async function main() {
         assert(!restored[0].startsWith("[en]") && restored[1] === "fr", `après retour : ${restored}`);
         assert(calls > 0, "aucun appel au service");
     });
+    await test("bouton langue : liste accessible, recherche, traduction et Échap", async () => {
+        const tab = await context.newPage();
+        await tab.addInitScript(() => {
+            window.SiennaConfig = { translateProvider: "endpoint", translateUrl: "/api/translate" };
+        });
+        await tab.route("**/api/translate", async (route) => {
+            const body = route.request().postDataJSON();
+            await route.fulfill({ json: { translations: body.texts.map((text) => `[${body.target}] ${text}`) } });
+        });
+        await tab.goto(`${base}/demo/index.html`);
+        await tab.waitForFunction(() => window.Sienna);
+        const langButton = tab.locator("#asw-widget-host .lang-btn");
+        await langButton.click();
+        const violations = await axe(tab, "#asw-widget-host");
+        await tab.screenshot({ path: path.join(SHOTS, "langues.png") });
+        await tab.keyboard.type("espa");
+        const visible = await tab.locator("#asw-widget-host .lang-list li:not([hidden]) .lang-item[data-code]").count();
+        await tab.locator("#asw-widget-host .lang-item[data-code=es]").click();
+        await tab.waitForFunction(() => document.querySelector("h1").textContent.startsWith("[es]"));
+        await langButton.click();
+        await tab.keyboard.press("Escape");
+        const state = await tab.evaluate(() => {
+            const root = document.getElementById("asw-widget-host").shadowRoot;
+            return { hidden: root.querySelector(".lang-popup").hidden, focus: root.activeElement?.className, code: root.querySelector(".lang-code").textContent };
+        });
+        await tab.evaluate(() => window.Sienna.restoreTranslation());
+        await tab.close();
+        assert(!violations.length, violations.join("\n"));
+        assert(visible === 1, `${visible} langue(s) pour « espa »`);
+        assert(state.hidden && String(state.focus).includes("lang-btn"), JSON.stringify(state));
+        assert(state.code === "ES", `libellé du bouton : ${state.code}`);
+    });
     await test("le widget lui-même n'est jamais envoyé à la traduction", async () => {
         const tab = await context.newPage();
         await tab.addInitScript(() => {

@@ -57,20 +57,20 @@ Par attribut `data-asw-*` sur la balise script, ou par `window.SiennaConfig = { 
 
 **Structure de la page** : liste des titres, régions et liens, pour s'y rendre directement.
 
-**Traduction de la page** : voir plus bas.
+**Préférences**, en tête du menu : langue du menu (50 langues), position du bouton, menu agrandi, bouton masquable (il revient au rechargement de la page ou avec le raccourci).
 
-**Préférences** : langue du menu (50 langues), position du bouton, menu agrandi, bouton masquable (il revient au rechargement de la page ou avec le raccourci).
+**Traduction de la page** : un bouton « globe » séparé, au-dessus du bouton d'accessibilité, ouvre la liste des langues (avec recherche). Voir plus bas.
 
 Les choix du visiteur restent dans son navigateur (`localStorage`), pour chaque site.
 
 ## Traduction de la page
 
-Le texte n'est envoyé qu'au moment où le visiteur clique sur « Traduire ». Rien n'est chargé avant.
+Le texte n'est envoyé qu'au moment où le visiteur choisit une langue dans le bouton « globe ». Rien n'est chargé avant.
 
 - **`google`** (par défaut) : le traducteur de sites de Google, comme sur lacity.gov. Gratuit et sans clé. Il demande d'autoriser `translate.google.com`, `translate.googleapis.com` et `translate-pa.googleapis.com` dans la CSP. **Le texte de la page part chez Google** : à éviter sur des contenus internes ou confidentiels.
 - **`libretranslate`** : un serveur [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) hébergé chez vous. Rien ne sort de votre réseau. `data-asw-translate-url="https://traduction.intranet.local"`.
 - **`endpoint`** : votre propre route, par exemple un contrôleur Symfony qui appelle DeepL ou Azure avec une clé gardée côté serveur.
-- **`off`** : la section disparaît du menu.
+- **`off`** : le bouton « globe » n'apparaît pas.
 
 Contrat d'un point d'accès `endpoint` :
 
@@ -130,7 +130,7 @@ npm run demo        # site de test : http://localhost:5173/demo/
 npm run build       # dist/sienna.js + dist/locales/
 npm run typecheck
 npm run lint
-npm test            # 31 tests de bout en bout (axe-core, clavier, outils, traduction, mobile)
+npm test            # 32 tests de bout en bout (axe-core, clavier, outils, traduction, mobile)
 ```
 
 Le site de test (`demo/`) représente une commune fictive, « Valbrune ». Il contient une page d'accueil (bandeau défilant, carrousel, GIF animé, FAQ), un formulaire avec validation, un long article (tableaux, citations, abréviations, passage en anglais), une application à une page qui imite Angular, et une déclaration d'accessibilité. Les pages sont générées par `node tools/make-demo.js` et le GIF par `node tools/make-gif.js`.
