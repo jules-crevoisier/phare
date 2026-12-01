@@ -1,0 +1,154 @@
+/*
+ * Identité de Prisme appliquée au thème par défaut de VitePress.
+ *
+ * Palette inspirée du Dictionary of Color Combinations de Sanzo Wada (1933) :
+ * un papier ivoire, une encre bleu de Prusse, et trois accents posés comme
+ * le spectre qui sort d'un prisme : vermillon, ocre jaune, vert sauge.
+ *
+ * Contrastes mesurés (WCAG AA) — clair : encre/papier 11,1 · texte 2/papier 6,6 ·
+ * texte 3/papier 4,9 · vermillon foncé/papier 5,2. Sombre : papier/nuit 14,8 ·
+ * texte 2/nuit 9,4 · vermillon clair/nuit 7,2. L'ocre et le sauge ne portent jamais de texte.
+ */
+
+:root {
+  --prisme-font: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --prisme-paper: #f5eedf;
+  --prisme-sheet: #fbf7ee;
+  --prisme-ink: #22305a;
+  --prisme-ink-2: #4a5372;
+  --prisme-vermilion: #e0603f;
+  --prisme-vermilion-text: #b23a1e;
+  --prisme-ochre: #e2a53a;
+  --prisme-sage: #6e8e73;
+  --prisme-line: #e3d8c3;
+  --prisme-line-strong: #cfc1a6;
+  --prisme-night: #121828;
+
+  --prisme-shadow-sheet: 0 1px 0 rgb(34 48 90 / 0.05), 0 14px 34px -20px rgb(34 48 90 / 0.28);
+  --prisme-shadow-float: 0 1px 2px rgb(34 48 90 / 0.06), 0 30px 70px -30px rgb(34 48 90 / 0.45);
+
+  --vp-font-family-base: var(--prisme-font);
+  --vp-font-family-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  --vp-c-bg: var(--prisme-paper);
+  --vp-c-bg-alt: #efe6d3;
+  --vp-c-bg-elv: var(--prisme-sheet);
+  --vp-c-bg-soft: #ece2cd;
+
+  --vp-c-text-1: var(--prisme-ink);
+  --vp-c-text-2: var(--prisme-ink-2);
+  --vp-c-text-3: #5f6680;
+
+  --vp-c-border: var(--prisme-line-strong);
+  --vp-c-divider: var(--prisme-line);
+  --vp-c-gutter: var(--prisme-line);
+
+  --vp-c-brand-1: var(--prisme-ink);
+  --vp-c-brand-2: #2f417a;
+  --vp-c-brand-3: var(--prisme-ink);
+  --vp-c-brand-soft: rgb(34 48 90 / 0.1);
+
+  --vp-c-tip-1: #3f5f45;
+  --vp-c-tip-soft: rgb(110 142 115 / 0.16);
+  --vp-c-warning-1: #8a5a00;
+  --vp-c-warning-soft: rgb(226 165 58 / 0.2);
+  --vp-c-danger-1: var(--prisme-vermilion-text);
+  --vp-c-danger-soft: rgb(224 96 63 / 0.14);
+
+  --vp-code-bg: #efe6d3;
+  --vp-code-block-bg: var(--prisme-sheet);
+  --vp-button-brand-bg: var(--prisme-ink);
+  --vp-button-brand-hover-bg: #2f417a;
+  --vp-button-brand-text: #fbf7ee;
+  --vp-home-hero-name-color: var(--prisme-ink);
+}
+
+.dark {
+  --prisme-sheet: #1a2236;
+  --prisme-ink-2: #b8bdcc;
+  --prisme-vermilion: #f08a68;
+  --prisme-vermilion-text: #f08a68;
+  --prisme-ochre: #e9b657;
+  --prisme-sage: #9bb99f;
+  --prisme-line: #2a3450;
+  --prisme-line-strong: #3a4566;
+
+  --vp-c-bg: var(--prisme-night);
+  --vp-c-bg-alt: #0e1320;
+  --vp-c-bg-elv: var(--prisme-sheet);
+  --vp-c-bg-soft: #1f2840;
+
+  --vp-c-text-1: #f2eadb;
+  --vp-c-text-2: var(--prisme-ink-2);
+  --vp-c-text-3: #9aa1b4;
+
+  --vp-c-brand-1: #aebdf0;
+  --vp-c-brand-2: #c6d1f5;
+  --vp-c-brand-3: #aebdf0;
+  --vp-c-brand-soft: rgb(174 189 240 / 0.14);
+
+  --vp-c-tip-1: var(--prisme-sage);
+  --vp-c-warning-1: var(--prisme-ochre);
+  --vp-c-danger-1: var(--prisme-vermilion);
+
+  --vp-code-bg: #1f2840;
+  --vp-code-block-bg: #161d2f;
+  --vp-button-brand-bg: #aebdf0;
+  --vp-button-brand-hover-bg: #c6d1f5;
+  --vp-button-brand-text: var(--prisme-night);
+}
+
+/* Focus toujours visible, double anneau comme dans le widget. */
+:focus-visible {
+  outline: 3px solid var(--vp-c-text-1);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--prisme-ochre);
+  border-radius: 4px;
+}
+
+.VPNav, .VPNavBar:not(.home.top) {
+  backdrop-filter: saturate(1.2) blur(8px);
+}
+
+.VPNavBar.has-sidebar .content-body,
+.VPNavBar:not(.has-sidebar):not(.home.top) {
+  background-color: color-mix(in srgb, var(--vp-c-bg) 88%, transparent) !important;
+}
+
+.vp-doc a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.vp-doc a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.vp-doc h1 {
+  letter-spacing: -0.02em;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+.vp-doc kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--vp-c-border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--vp-c-bg-elv);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.9em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

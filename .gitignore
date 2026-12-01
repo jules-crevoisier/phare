@@ -13,3 +13,9 @@ dist/
 *.tmp.*
 # Captures produites par les tests
 tests/screenshots/
+
+# Documentation
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+docs/public/dist/
+docs/public/demo/

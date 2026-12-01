@@ -1,37 +1,57 @@
 {
-  "name": "sienna-accessibility",
+  "name": "prisme-accessibilite",
   "version": "3.0.0",
-  "description": "Sienna: Accessibility Website Widget",
-  "main": "dist/sienna.js",
-  "unpkg": "dist/sienna.js",
+  "description": "Prisme : widget d'accessibilité libre, léger et conforme WCAG 2.2 AA, à ajouter en une ligne sur n'importe quel site.",
+  "main": "dist/prisme.js",
+  "unpkg": "dist/prisme.js",
   "scripts": {
     "build": "node esbuild.config.js",
     "watch": "node esbuild.config.js --watch",
     "demo": "node esbuild.config.js --serve",
     "typecheck": "tsc -p .",
     "lint": "eslint src",
-    "test": "node tests/a11y.test.js"
+    "test": "node tests/a11y.test.js",
+    "docs:dev": "node tools/prepare-docs.js && vitepress dev docs",
+    "docs:build": "node esbuild.config.js && node tools/prepare-docs.js && vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "screenshots": "node tools/screenshots.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bennyluk/Sienna-Accessibility-Widget.git"
+    "url": "git+https://github.com/jules-crevoisier/prisme.git"
   },
-  "author": "Benny Luk",
+  "author": "Jules Crevoisier",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/bennyluk/Sienna-Accessibility-Widget/issues"
+    "url": "https://github.com/jules-crevoisier/prisme/issues"
   },
-  "homepage": "https://accessibility-widget.pages.dev/",
+  "homepage": "https://jules-crevoisier.github.io/prisme/",
   "devDependencies": {
     "@eslint/js": "^9.38.0",
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
     "axe-core": "^4.14.1",
     "esbuild": "0.25.1",
     "eslint": "^9.38.0",
     "html-minifier": "^4.0.0",
     "playwright-core": "^1.65.1",
-    "typescript-eslint": "^8.46.1"
+    "typescript-eslint": "^8.46.1",
+    "vitepress": "^1.6.4"
   },
   "files": [
     "dist"
+  ],
+  "jsdelivr": "dist/prisme.js",
+  "contributors": [
+    "Benny Luk (Sienna, projet d'origine)"
+  ],
+  "keywords": [
+    "accessibility",
+    "accessibilite",
+    "a11y",
+    "wcag",
+    "rgaa",
+    "widget",
+    "dyslexia",
+    "translation"
   ]
 }
