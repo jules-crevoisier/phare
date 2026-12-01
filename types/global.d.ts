@@ -1,9 +1,4 @@
-// types/global.d.ts
-
-declare global {
-  interface Window {
-    __asw__onScrollReadableGuide?: (event: Event) => void;
-  }
+// Configuration posée par la page hôte avant le script.
+interface Window {
+    SiennaConfig?: Record<string, unknown>;
 }
-
-export {};

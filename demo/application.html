@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Espace agents – Ville de Valbrune</title>
+    <meta name="description" content="Site de test du widget d'accessibilité : commune fictive de Valbrune.">
+    <link rel="icon" href="assets/logo.svg">
+    <link rel="stylesheet" href="assets/site.css">
+    <!-- Widget d'accessibilité : une seule ligne à ajouter dans le layout du site. -->
+    <script src="../dist/sienna.js" data-asw-statement="accessibilite.html" defer></script>
+</head>
+<body>
+    <nav class="skip-links" aria-label="Accès rapide">
+        <a href="#contenu">Aller au contenu</a>
+        <a href="#menu">Aller au menu</a>
+        <a href="#recherche">Aller à la recherche</a>
+    </nav>
+
+    <header>
+    <div class="topbar">
+        <div class="container">
+            <span>Site de démonstration – commune fictive</span>
+            <span><a href="tel:+33100000000">01 00 00 00 00</a> · Mairie ouverte du lundi au samedi</span>
+        </div>
+    </div>
+
+    <div class="site-header">
+        <div class="container">
+            <a class="brand" href="index.html">
+                <img src="assets/logo.svg" alt="" width="56" height="56">
+                <span><strong>Ville de Valbrune</strong><span>Mairie et services publics</span></span>
+            </a>
+            <form class="search" role="search" action="index.html">
+                <label class="sr-only" for="recherche">Rechercher sur le site</label>
+                <input id="recherche" name="q" type="search" placeholder="Rechercher une démarche, un service…" autocomplete="off">
+                <button type="submit">Rechercher</button>
+            </form>
+        </div>
+    </div>
+    </header>
+
+    <nav class="main-nav" id="menu" aria-label="Menu principal">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="demarches.html">Démarches</a></li>
+                <li><a href="actualites.html">Actualités</a></li>
+                <li><a href="application.html" aria-current="page">Espace agents</a></li>
+                <li><a href="accessibilite.html">Accessibilité</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="contenu" tabindex="-1">
+        <div class="container">
+
+            <p class="alert" role="note">Cette page imite une application interne (Angular ou Symfony avec Turbo) : le contenu est rendu en JavaScript, change de vue sans recharger la page, et s'enrichit toutes les 5 secondes.</p>
+            <div class="app" style="margin-top:1.5rem">
+                <nav aria-label="Menu de l'application">
+                    <ul>
+                        <li><a href="#/accueil" data-route="accueil">Tableau de bord</a></li>
+                        <li><a href="#/dossiers" data-route="dossiers">Dossiers</a></li>
+                        <li><a href="#/parametres" data-route="parametres">Paramètres</a></li>
+                    </ul>
+                </nav>
+                <div id="app-outlet"></div>
+            </div>
+            <div class="toast-zone" id="toasts"></div>
+            <p class="sr-only" id="app-live" role="status"></p>
+            <dialog id="renew" aria-labelledby="renew-title">
+                <h2 id="renew-title" style="margin-top:0">Renouveler le certificat</h2>
+                <p>Un code à usage unique sera envoyé sur votre téléphone professionnel.</p>
+                <p><button class="btn" type="button" data-close>Envoyer le code</button> <button class="btn secondary" type="button" data-close>Annuler</button></p>
+            </dialog>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="cols">
+                <section aria-labelledby="f-mairie">
+                    <h2 id="f-mairie">Mairie de Valbrune</h2>
+                    <address>1 place de la République<br>99000 Valbrune (commune fictive)</address>
+                    <p>Du lundi au vendredi de 8 h 30 à 17 h 30,<br>le samedi de 9 h à 12 h.</p>
+                </section>
+                <section aria-labelledby="f-liens">
+                    <h2 id="f-liens">Liens utiles</h2>
+                    <ul>
+                        <li><a href="demarches.html">Toutes les démarches</a></li>
+                        <li><a href="actualites.html">Actualités</a></li>
+                        <li><a href="accessibilite.html">Accessibilité : partiellement conforme</a></li>
+                    </ul>
+                </section>
+                <section aria-labelledby="f-suivre">
+                    <h2 id="f-suivre">Nous suivre</h2>
+                    <ul>
+                        <li><a href="#contenu">Lettre d'information</a></li>
+                        <li><a href="#contenu">Flux RSS des actualités</a></li>
+                    </ul>
+                </section>
+            </div>
+            <p class="legal">© 2026 Ville de Valbrune – site fictif réalisé pour tester un widget d'accessibilité. Aucune démarche réelle n'est traitée.</p>
+        </div>
+    </footer>
+    <script src="assets/site.js" defer></script>
+    <script src="assets/app.js" defer></script>
+</body>
+</html>

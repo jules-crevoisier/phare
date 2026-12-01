@@ -1,19 +1,18 @@
 {
   "compilerOptions": {
-    "outDir": "./dist/",
-    "module": "es6",
-    "target": "es5",
-    "lib": ["es2015", "dom"],
-    "allowJs": true,
+    "target": "es2019",
+    "module": "esnext",
+    "lib": ["es2020", "dom", "dom.iterable"],
     "moduleResolution": "node",
+    "strict": true,
+    "noEmit": true,
     "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }
   },
-  "include": [
-    "./src/**/*",
-    "./types/**/*"
-  ]
+  "include": ["./src/**/*", "./types/**/*"]
 }

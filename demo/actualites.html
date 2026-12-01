@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Le parc des Saules s'agrandit – Ville de Valbrune</title>
+    <meta name="description" content="Site de test du widget d'accessibilité : commune fictive de Valbrune.">
+    <link rel="icon" href="assets/logo.svg">
+    <link rel="stylesheet" href="assets/site.css">
+    <!-- Widget d'accessibilité : une seule ligne à ajouter dans le layout du site. -->
+    <script src="../dist/sienna.js" data-asw-statement="accessibilite.html" defer></script>
+</head>
+<body>
+    <nav class="skip-links" aria-label="Accès rapide">
+        <a href="#contenu">Aller au contenu</a>
+        <a href="#menu">Aller au menu</a>
+        <a href="#recherche">Aller à la recherche</a>
+    </nav>
+
+    <header>
+    <div class="topbar">
+        <div class="container">
+            <span>Site de démonstration – commune fictive</span>
+            <span><a href="tel:+33100000000">01 00 00 00 00</a> · Mairie ouverte du lundi au samedi</span>
+        </div>
+    </div>
+
+    <div class="site-header">
+        <div class="container">
+            <a class="brand" href="index.html">
+                <img src="assets/logo.svg" alt="" width="56" height="56">
+                <span><strong>Ville de Valbrune</strong><span>Mairie et services publics</span></span>
+            </a>
+            <form class="search" role="search" action="index.html">
+                <label class="sr-only" for="recherche">Rechercher sur le site</label>
+                <input id="recherche" name="q" type="search" placeholder="Rechercher une démarche, un service…" autocomplete="off">
+                <button type="submit">Rechercher</button>
+            </form>
+        </div>
+    </div>
+    </header>
+
+    <nav class="main-nav" id="menu" aria-label="Menu principal">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="demarches.html">Démarches</a></li>
+                <li><a href="actualites.html" aria-current="page">Actualités</a></li>
+                <li><a href="application.html">Espace agents</a></li>
+                <li><a href="accessibilite.html">Accessibilité</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="contenu" tabindex="-1">
+        <div class="container">
+
+            <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="actualites.html">Actualités</a></li><li aria-current="page">Le parc des Saules s'agrandit</li></ol></nav>
+            <div class="article">
+                <article class="content">
+                    <header>
+                        <p><span class="tag">Environnement</span> · Publié le <time datetime="2026-11-28">28 novembre 2026</time> · Lecture : 4 min</p>
+                        <h1>Le parc des Saules s'agrandit de deux hectares</h1>
+                        <p class="lead">Après dix-huit mois de travaux, le plus grand espace vert de la commune ouvre une nouvelle partie au public le samedi 12 décembre.</p>
+                    </header>
+                    <figure>
+                        <img src="assets/news-1.svg" alt="Trois arbres sur une grande pelouse, au bord d'un chemin." width="400" height="220" style="width:100%">
+                        <figcaption>La nouvelle prairie fleurie, vue depuis l'entrée de la rue des Tilleuls. Illustration : Ville de Valbrune.</figcaption>
+                    </figure>
+                    <p>Le projet, voté en conseil municipal en 2024, transforme une ancienne friche industrielle en prairie fleurie, avec un verger partagé, une aire de jeux inclusive et un parcours sportif. Il a coûté 1,4 million d'euros, financés à 60 % par la région et l'<abbr title="Agence de l'environnement et de la maîtrise de l'énergie">ADEME</abbr>.</p>
+
+                    <h2>Ce qui change pour les promeneurs</h2>
+                    <p>Le parc passe de 5 à 7 hectares. Les nouvelles allées sont toutes accessibles en fauteuil roulant, avec une pente inférieure à 4 % et des bancs tous les 50 mètres.</p>
+                    <ul>
+                        <li>Une aire de jeux inclusive, avec balançoire nid et jeux sonores ;</li>
+                        <li>un verger de 40 arbres fruitiers, en accès libre ;</li>
+                        <li>des toilettes publiques adaptées, ouvertes de 8 h à 20 h ;</li>
+                        <li>une boucle sportive de 1,2 km, éclairée jusqu'à 22 h.</li>
+                    </ul>
+
+                    <h3>Horaires d'ouverture</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <caption>Horaires du parc des Saules selon la saison</caption>
+                            <thead><tr><th scope="col">Période</th><th scope="col">Ouverture</th><th scope="col">Fermeture</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Novembre à février</th><td>8 h</td><td>18 h</td></tr>
+                                <tr><th scope="row">Mars, avril, septembre, octobre</th><td>7 h 30</td><td>20 h</td></tr>
+                                <tr><th scope="row">Mai à août</th><td>7 h</td><td>22 h</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Un chantier participatif</h2>
+                    <p>Plus de 300 habitants ont participé aux ateliers de conception. Les élèves de l'école Jean-Moulin ont choisi les essences d'arbres, et l'association Valbrune Nature a recensé 42 espèces d'oiseaux sur le site.</p>
+                    <blockquote>
+                        <p>« Nous voulions un parc où chacun se sente chez soi, quel que soit son âge ou son handicap. »</p>
+                        <footer>— Mme Léa Martin, adjointe à l'environnement (personnage fictif)</footer>
+                    </blockquote>
+
+                    <h3>Le budget en détail</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <caption>Répartition du financement, en euros</caption>
+                            <thead><tr><th scope="col">Financeur</th><th scope="col" class="num">Montant</th><th scope="col" class="num">Part</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Région</th><td class="num">560 000</td><td class="num">40 %</td></tr>
+                                <tr><th scope="row">ADEME</th><td class="num">280 000</td><td class="num">20 %</td></tr>
+                                <tr><th scope="row">Commune</th><td class="num">420 000</td><td class="num">30 %</td></tr>
+                                <tr><th scope="row">Mécénat</th><td class="num">140 000</td><td class="num">10 %</td></tr>
+                            </tbody>
+                            <tfoot><tr><th scope="row">Total</th><td class="num">1 400 000</td><td class="num">100 %</td></tr></tfoot>
+                        </table>
+                    </div>
+
+                    <h2>Inauguration le 12 décembre</h2>
+                    <p>Rendez-vous à 10 h à l'entrée nord. Au programme : visite guidée en langue des signes française, plantation d'un arbre par les enfants du conseil municipal des jeunes et goûter offert. Une boucle magnétique sera installée près de l'estrade.</p>
+                    <p class="small-print">Texte en petits caractères : en cas d'intempéries, l'inauguration aura lieu à la salle des fêtes. Les informations de dernière minute seront publiées sur cette page avant 8 h.</p>
+
+                    <h2>En savoir plus</h2>
+                    <p>Consultez le <a href="#contenu">dossier de presse (PDF, 2,3 Mo)</a> ou écrivez au service des espaces verts : <a href="mailto:espaces-verts@valbrune.example">espaces-verts@valbrune.example</a>.</p>
+                    <p lang="en">This paragraph is written in English: it lets you check that page translation and text-to-speech respect the language of each passage.</p>
+                </article>
+                <aside aria-labelledby="a-lire">
+                    <h2 id="a-lire" style="margin-top:0">À lire aussi</h2>
+                    <ul>
+                        <li><a href="actualites.html">Budget participatif : les résultats</a></li>
+                        <li><a href="actualites.html">Collecte des sapins le 8 janvier</a></li>
+                        <li><a href="actualites.html">Nouveau guichet numérique à la mairie</a></li>
+                    </ul>
+                    <h2>Partager</h2>
+                    <p><a href="mailto:?subject=Parc%20des%20Saules">Envoyer par courriel</a></p>
+                </aside>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="cols">
+                <section aria-labelledby="f-mairie">
+                    <h2 id="f-mairie">Mairie de Valbrune</h2>
+                    <address>1 place de la République<br>99000 Valbrune (commune fictive)</address>
+                    <p>Du lundi au vendredi de 8 h 30 à 17 h 30,<br>le samedi de 9 h à 12 h.</p>
+                </section>
+                <section aria-labelledby="f-liens">
+                    <h2 id="f-liens">Liens utiles</h2>
+                    <ul>
+                        <li><a href="demarches.html">Toutes les démarches</a></li>
+                        <li><a href="actualites.html">Actualités</a></li>
+                        <li><a href="accessibilite.html">Accessibilité : partiellement conforme</a></li>
+                    </ul>
+                </section>
+                <section aria-labelledby="f-suivre">
+                    <h2 id="f-suivre">Nous suivre</h2>
+                    <ul>
+                        <li><a href="#contenu">Lettre d'information</a></li>
+                        <li><a href="#contenu">Flux RSS des actualités</a></li>
+                    </ul>
+                </section>
+            </div>
+            <p class="legal">© 2026 Ville de Valbrune – site fictif réalisé pour tester un widget d'accessibilité. Aucune démarche réelle n'est traitée.</p>
+        </div>
+    </footer>
+    <script src="assets/site.js" defer></script>
+</body>
+</html>

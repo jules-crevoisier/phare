@@ -1,114 +1,116 @@
 /**
- * Démarre le widget quand le document est prêt.
- * La configuration vient de window.SiennaConfig, puis des attributs data-asw-*.
+ * Démarrage du widget, une seule fois par page.
+ *
+ * Intégration :
+ *   <script src="sienna.js" data-asw-lang="fr" data-asw-position="right" defer></script>
+ * ou window.SiennaConfig = { ... } avant le script.
  */
 
-import sienna, { SiennaApi } from "./sienna";
-import { PluginConfig, TranslateProvider } from "./globals/pluginConfig";
-import { getScriptDataAttribute } from "./utils/getScriptDataAttribute";
-import observeHTMLLang from "./utils/observeHTMLLang";
-import { loadLanguages } from "@/i18n/Languages";
-import { getDefaultLanguage } from "./i18n/getDefaultLanguage";
+import { config, readConfig } from "@/core/config";
+import { DEFAULTS, getPrefs, getSettings, loadState, resetSettings, subscribe } from "@/core/state";
+import { setLanguage } from "@/i18n";
+import { applySettings, reapply } from "@/page/apply";
+import { isMounted, unmountHost } from "@/ui/host";
+import { closePanel, destroyUI, openPanel, renderUI } from "@/ui/panel";
+import { restore, resumeTranslation, translate } from "@/translate";
+import { debounce, setPageStyle } from "@/core/dom";
+
+export interface SiennaApi {
+    open: () => void;
+    close: () => void;
+    reset: () => void;
+    translate: (lang: string) => Promise<void>;
+    restoreTranslation: () => Promise<void>;
+    destroy: () => void;
+    version: string;
+}
+
+let bodyObserver: MutationObserver | null = null;
+
+/** Lance le widget dès que le body existe. */
+async function boot(): Promise<void> {
+    if (window.Sienna) {
+        // Script réexécuté (Turbo, chargement en double) : on remonte juste ce qui manque.
+        recover();
+        return;
+    }
+    window.Sienna = api;
+    readConfig();
+    loadState();
+    const lang = getPrefs().lang || config.lang || document.documentElement.lang || navigator.language;
+    await setLanguage(lang);
+
+    applySettings(getSettings());
+    subscribe(applySettings);
+    renderUI();
+    resumeTranslation();
+    watchNavigation();
+    document.dispatchEvent(new CustomEvent("sienna:ready", { detail: api }));
+}
+
+/**
+ * Remonte le widget et réapplique les réglages quand le framework a
+ * remplacé le body (Turbo Drive) ou retiré l'hôte.
+ */
+function recover(): void {
+    if (!document.body) {
+        return;
+    }
+    if (!isMounted()) {
+        renderUI();
+    }
+    reapply();
+    if (bodyObserver) {
+        bodyObserver.disconnect();
+        bodyObserver.observe(document.body, { childList: true });
+    }
+}
+
+/** Surveille les navigations sans rechargement (Turbo, routeurs, rendus Ajax). */
+function watchNavigation(): void {
+    const check = debounce(recover, 50);
+    document.addEventListener("turbo:load", check);
+    document.addEventListener("turbo:render", check);
+    window.addEventListener("pageshow", check);
+    // Le body peut être remplacé (Turbo) ou ses enfants vidés (rendu côté client).
+    new MutationObserver(check).observe(document.documentElement, { childList: true });
+    bodyObserver = new MutationObserver(() => {
+        if (!isMounted()) {
+            check();
+        }
+    });
+    bodyObserver.observe(document.body, { childList: true });
+}
+
+/** Retire complètement le widget et ses effets de la page. */
+function destroy(): void {
+    void restore();
+    applySettings(DEFAULTS);
+    setPageStyle("asw-page-style", "");
+    destroyUI();
+    unmountHost();
+    bodyObserver?.disconnect();
+    delete window.Sienna;
+}
+
+const api: SiennaApi = {
+    open: openPanel,
+    close: () => closePanel(),
+    reset: resetSettings,
+    translate,
+    restoreTranslation: restore,
+    destroy,
+    version: "3.0.0"
+};
 
 declare global {
     interface Window {
-        SiennaConfig?: Partial<PluginConfig>;
         Sienna?: SiennaApi;
-        SiennaPlugin?: SiennaApi;
-        __SIENNA_BOOTED__?: boolean;
     }
 }
 
-async function initialize(): Promise<void> {
-    if (document.readyState !== "complete" && document.readyState !== "interactive") {
-        return;
-    }
-    document.removeEventListener("readystatechange", initialize);
-    if (window.__SIENNA_BOOTED__) {
-        return;
-    }
-    window.__SIENNA_BOOTED__ = true;
-
-    await loadLanguages();
-    const api = sienna(readConfig());
-    window.Sienna = api;
-    window.SiennaPlugin = api;
-
-    if (!getScriptDataAttribute("disable-observe-lang") && !window.SiennaConfig?.lang) {
-        observeHTMLLang();
-    }
-}
-
-/**
- * Assemble la configuration d'intégration.
- *
- * @returns Options passées au widget
- */
-function readConfig(): Partial<PluginConfig> {
-    const external = window.SiennaConfig ?? {};
-    const offset = readOffset() ?? external.offset;
-    const provider = readProvider(external.translateProvider);
-    const nonce = getScriptDataAttribute("csp-nonce")
-        ?? external.cspNonce
-        ?? document.querySelector("script[nonce]")?.getAttribute("nonce")
-        ?? "";
-
-    return {
-        lang: getScriptDataAttribute("lang") ?? external.lang ?? getDefaultLanguage(),
-        position: getScriptDataAttribute("position") ?? external.position,
-        offset,
-        size: readSize() ?? external.size,
-        statementUrl: getScriptDataAttribute("statement") ?? external.statementUrl ?? "",
-        translateEndpoint: getScriptDataAttribute("translate-endpoint") ?? external.translateEndpoint ?? "",
-        translateProvider: provider,
-        translateApiKey: getScriptDataAttribute("translate-key") ?? external.translateApiKey ?? "",
-        cspNonce: nonce
-    };
-}
-
-/**
- * Lit un décalage `x,y`.
- *
- * @returns Paire de nombres, ou undefined
- */
-function readOffset(): number[] | undefined {
-    const raw = getScriptDataAttribute("offset");
-    if (!raw) {
-        return undefined;
-    }
-    const values = raw.split(",").map(Number).filter((value) => Number.isFinite(value));
-    return values.length ? values : undefined;
-}
-
-/**
- * Lit la taille du bouton.
- *
- * @returns Taille en pixels, ou undefined
- */
-function readSize(): number | undefined {
-    const raw = getScriptDataAttribute("size");
-    const size = raw ? Number(raw) : Number.NaN;
-    return Number.isFinite(size) ? size : undefined;
-}
-
-/**
- * Choisit le prestataire de traduction.
- *
- * @param fallback - Valeur de window.SiennaConfig
- * @returns Prestataire connu
- */
-function readProvider(fallback?: TranslateProvider): TranslateProvider {
-    const raw = getScriptDataAttribute("translate-provider") ?? fallback ?? "libretranslate";
-    if (raw === "endpoint" || raw === "mymemory" || raw === "libretranslate") {
-        return raw;
-    }
-    return "libretranslate";
-}
-
-if (document.readyState === "complete" || document.readyState === "interactive") {
-    void initialize();
+if (document.body) {
+    void boot();
 } else {
-    document.addEventListener("readystatechange", () => {
-        void initialize();
-    });
+    document.addEventListener("DOMContentLoaded", () => void boot(), { once: true });
 }

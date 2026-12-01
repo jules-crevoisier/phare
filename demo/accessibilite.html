@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Déclaration d'accessibilité – Ville de Valbrune</title>
+    <meta name="description" content="Site de test du widget d'accessibilité : commune fictive de Valbrune.">
+    <link rel="icon" href="assets/logo.svg">
+    <link rel="stylesheet" href="assets/site.css">
+    <!-- Widget d'accessibilité : une seule ligne à ajouter dans le layout du site. -->
+    <script src="../dist/sienna.js" data-asw-statement="accessibilite.html" defer></script>
+</head>
+<body>
+    <nav class="skip-links" aria-label="Accès rapide">
+        <a href="#contenu">Aller au contenu</a>
+        <a href="#menu">Aller au menu</a>
+        <a href="#recherche">Aller à la recherche</a>
+    </nav>
+
+    <header>
+    <div class="topbar">
+        <div class="container">
+            <span>Site de démonstration – commune fictive</span>
+            <span><a href="tel:+33100000000">01 00 00 00 00</a> · Mairie ouverte du lundi au samedi</span>
+        </div>
+    </div>
+
+    <div class="site-header">
+        <div class="container">
+            <a class="brand" href="index.html">
+                <img src="assets/logo.svg" alt="" width="56" height="56">
+                <span><strong>Ville de Valbrune</strong><span>Mairie et services publics</span></span>
+            </a>
+            <form class="search" role="search" action="index.html">
+                <label class="sr-only" for="recherche">Rechercher sur le site</label>
+                <input id="recherche" name="q" type="search" placeholder="Rechercher une démarche, un service…" autocomplete="off">
+                <button type="submit">Rechercher</button>
+            </form>
+        </div>
+    </div>
+    </header>
+
+    <nav class="main-nav" id="menu" aria-label="Menu principal">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="demarches.html">Démarches</a></li>
+                <li><a href="actualites.html">Actualités</a></li>
+                <li><a href="application.html">Espace agents</a></li>
+                <li><a href="accessibilite.html" aria-current="page">Accessibilité</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="contenu" tabindex="-1">
+        <div class="container">
+
+            <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Accessibilité</li></ol></nav>
+            <h1>Déclaration d'accessibilité</h1>
+            <p>La Ville de Valbrune (commune fictive) s'engage à rendre ses sites internet accessibles conformément à l'article 47 de la loi n° 2005-102 du 11 février 2005.</p>
+            <p>Cette déclaration d'accessibilité s'applique au site de démonstration du widget d'accessibilité.</p>
+
+            <h2>État de conformité</h2>
+            <p>Ce site est <strong>partiellement conforme</strong> avec le référentiel général d'amélioration de l'accessibilité (<abbr title="Référentiel général d'amélioration de l'accessibilité">RGAA</abbr>), version 4.1.2, en raison des non-conformités énumérées ci-dessous.</p>
+
+            <h2>Résultats des tests</h2>
+            <p>L'audit interne réalisé le 1er décembre 2026 révèle que 92 % des critères du RGAA sont respectés.</p>
+
+            <h2>Contenus non accessibles</h2>
+            <h3>Non-conformités</h3>
+            <ul>
+                <li>Le bandeau d'information défilant de la page d'accueil ne peut pas être mis en pause sans le widget (critère 13.8).</li>
+                <li>Le GIF animé de démonstration n'a pas de contrôle de pause (critère 13.8).</li>
+            </ul>
+            <h3>Le widget d'accessibilité</h3>
+            <p>Le widget en bas de page permet d'adapter l'affichage : taille du texte, contraste, police adaptée à la dyslexie, lecture vocale, traduction… Il complète l'accessibilité du site mais ne la remplace pas : le site doit rester utilisable avec les réglages de votre navigateur et de vos aides techniques.</p>
+            <p>Raccourci clavier pour l'ouvrir : <kbd>Alt</kbd> + <kbd>Maj</kbd> + <kbd>A</kbd>.</p>
+
+            <h2>Établissement de cette déclaration</h2>
+            <p>Cette déclaration a été établie le 1er décembre 2026.</p>
+            <h3>Technologies utilisées</h3>
+            <ul><li>HTML5</li><li>CSS</li><li>JavaScript</li></ul>
+            <h3>Environnement de test</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Combinaisons de lecteurs d'écran et de navigateurs testées</caption>
+                    <thead><tr><th scope="col">Lecteur d'écran</th><th scope="col">Navigateur</th></tr></thead>
+                    <tbody>
+                        <tr><td>NVDA 2025.3</td><td>Firefox</td></tr>
+                        <tr><td>JAWS 2025</td><td>Chrome</td></tr>
+                        <tr><td>VoiceOver (macOS 15)</td><td>Safari</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Retour d'information et contact</h2>
+            <p>Si vous n'arrivez pas à accéder à un contenu ou à un service, vous pouvez contacter la mairie pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme.</p>
+            <ul>
+                <li>Courriel : <a href="mailto:accessibilite@valbrune.example">accessibilite@valbrune.example</a></li>
+                <li>Adresse : Mairie de Valbrune, 1 place de la République, 99000 Valbrune</li>
+            </ul>
+
+            <h2>Voies de recours</h2>
+            <p>Si vous constatez un défaut d'accessibilité vous empêchant d'accéder à un contenu ou une fonctionnalité du site, que vous nous le signalez et que vous ne parvenez pas à obtenir une réponse de notre part, vous êtes en droit de faire parvenir vos doléances ou une demande de saisine au Défenseur des droits.</p>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="cols">
+                <section aria-labelledby="f-mairie">
+                    <h2 id="f-mairie">Mairie de Valbrune</h2>
+                    <address>1 place de la République<br>99000 Valbrune (commune fictive)</address>
+                    <p>Du lundi au vendredi de 8 h 30 à 17 h 30,<br>le samedi de 9 h à 12 h.</p>
+                </section>
+                <section aria-labelledby="f-liens">
+                    <h2 id="f-liens">Liens utiles</h2>
+                    <ul>
+                        <li><a href="demarches.html">Toutes les démarches</a></li>
+                        <li><a href="actualites.html">Actualités</a></li>
+                        <li><a href="accessibilite.html">Accessibilité : partiellement conforme</a></li>
+                    </ul>
+                </section>
+                <section aria-labelledby="f-suivre">
+                    <h2 id="f-suivre">Nous suivre</h2>
+                    <ul>
+                        <li><a href="#contenu">Lettre d'information</a></li>
+                        <li><a href="#contenu">Flux RSS des actualités</a></li>
+                    </ul>
+                </section>
+            </div>
+            <p class="legal">© 2026 Ville de Valbrune – site fictif réalisé pour tester un widget d'accessibilité. Aucune démarche réelle n'est traitée.</p>
+        </div>
+    </footer>
+    <script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accueil – Ville de Valbrune</title>
+    <meta name="description" content="Site de test du widget d'accessibilité : commune fictive de Valbrune.">
+    <link rel="icon" href="assets/logo.svg">
+    <link rel="stylesheet" href="assets/site.css">
+    <!-- Widget d'accessibilité : une seule ligne à ajouter dans le layout du site. -->
+    <script src="../dist/sienna.js" data-asw-statement="accessibilite.html" defer></script>
+</head>
+<body>
+    <nav class="skip-links" aria-label="Accès rapide">
+        <a href="#contenu">Aller au contenu</a>
+        <a href="#menu">Aller au menu</a>
+        <a href="#recherche">Aller à la recherche</a>
+    </nav>
+
+    <header>
+    <div class="topbar">
+        <div class="container">
+            <span>Site de démonstration – commune fictive</span>
+            <span><a href="tel:+33100000000">01 00 00 00 00</a> · Mairie ouverte du lundi au samedi</span>
+        </div>
+    </div>
+
+    <div class="site-header">
+        <div class="container">
+            <a class="brand" href="index.html">
+                <img src="assets/logo.svg" alt="" width="56" height="56">
+                <span><strong>Ville de Valbrune</strong><span>Mairie et services publics</span></span>
+            </a>
+            <form class="search" role="search" action="index.html">
+                <label class="sr-only" for="recherche">Rechercher sur le site</label>
+                <input id="recherche" name="q" type="search" placeholder="Rechercher une démarche, un service…" autocomplete="off">
+                <button type="submit">Rechercher</button>
+            </form>
+        </div>
+    </div>
+    </header>
+
+    <nav class="main-nav" id="menu" aria-label="Menu principal">
+        <div class="container">
+            <ul>
+                <li><a href="index.html" aria-current="page">Accueil</a></li>
+                <li><a href="demarches.html">Démarches</a></li>
+                <li><a href="actualites.html">Actualités</a></li>
+                <li><a href="application.html">Espace agents</a></li>
+                <li><a href="accessibilite.html">Accessibilité</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="contenu" tabindex="-1">
+        <div class="container">
+
+            <div class="ticker" aria-hidden="true"><p>Info travaux : la rue des Tilleuls est fermée à la circulation du 1er au 19 décembre · Marché de Noël sur la place de la République du 12 au 24 décembre · Collecte des sapins le 8 janvier</p></div>
+
+            <section class="hero" aria-labelledby="titre">
+                <div>
+                    <h1 id="titre">Bienvenue à Valbrune</h1>
+                    <p class="lead">Vos démarches en ligne, l'actualité de la commune et tous les services de la mairie, accessibles à toutes et à tous.</p>
+                    <p><a class="btn" href="demarches.html">Faire une démarche</a> <a class="btn secondary" href="actualites.html">Lire l'actualité</a></p>
+                </div>
+                <img class="banner" src="assets/hero.svg" alt="Illustration : l'hôtel de ville de Valbrune entouré d'immeubles, sous un soleil d'hiver." width="600" height="340">
+            </section>
+
+            <div class="alert warning" role="note" style="margin-top:2rem">
+                <h2 style="margin:0 0 .25rem;font-size:1.1rem">Alerte météo</h2>
+                <p style="margin:0">Vigilance orange <abbr title="neige et verglas">N/V</abbr> jusqu'à demain 6 h. Les navettes scolaires sont suspendues ce matin.</p>
+            </div>
+
+            <h2>Démarches les plus demandées</h2>
+            <div class="grid">
+                <article class="card"><div class="body"><span class="tag">État civil</span><h3><a href="demarches.html">Acte de naissance</a></h3><p>Recevez une copie intégrale ou un extrait par courrier, gratuitement.</p></div></article>
+                <article class="card"><div class="body"><span class="tag">Éducation</span><h3><a href="demarches.html">Inscription scolaire</a></h3><p>Inscrivez votre enfant en maternelle ou en élémentaire pour la rentrée 2027.</p></div></article>
+                <article class="card"><div class="body"><span class="tag">Titres</span><h3><a href="demarches.html">Carte d'identité</a></h3><p>Prenez rendez-vous pour une carte d'identité ou un passeport.</p></div></article>
+                <article class="card"><div class="body"><span class="tag">Cadre de vie</span><h3><a href="demarches.html">Signaler un problème</a></h3><p>Nid-de-poule, éclairage en panne, dépôt sauvage : prévenez les services.</p></div></article>
+            </div>
+
+            <h2>À la une</h2>
+            <div class="grid">
+                <article class="card"><img src="assets/news-1.svg" alt="Trois arbres stylisés sur une pelouse." width="400" height="220" style="width:100%"><div class="body"><span class="tag">Environnement</span><h3><a href="actualites.html">Le parc des Saules s'agrandit</a></h3><p class="meta">Publié le 28 novembre 2026</p></div></article>
+                <article class="card"><img src="assets/news-2.svg" alt="" width="400" height="220" style="width:100%"><div class="body"><span class="tag">Services</span><h3><a href="actualites.html">Nouveau guichet numérique à la mairie</a></h3><p class="meta">Publié le 24 novembre 2026</p></div></article>
+                <article class="card"><img src="assets/news-3.svg" alt="Diagramme en barres montrant une hausse." width="400" height="220" style="width:100%"><div class="body"><span class="tag">Vie locale</span><h3><a href="actualites.html">Budget participatif : les résultats</a></h3><p class="meta">Publié le 20 novembre 2026</p></div></article>
+            </div>
+
+            <h2>La commune en images</h2>
+            <div class="carousel" data-carousel aria-roledescription="carrousel" aria-label="Photos de la commune">
+                <div class="slides">
+                    <div role="group" aria-roledescription="diapositive" aria-label="1 sur 3"><figure><img src="assets/hero.svg" alt="Vue de l'hôtel de ville." width="600" height="340" style="width:100%"><figcaption>L'hôtel de ville, rénové en 2024.</figcaption></figure></div>
+                    <div role="group" aria-roledescription="diapositive" aria-label="2 sur 3"><figure><img src="assets/news-1.svg" alt="Le parc des Saules." width="400" height="220" style="width:100%"><figcaption>Le parc des Saules au printemps.</figcaption></figure></div>
+                    <div role="group" aria-roledescription="diapositive" aria-label="3 sur 3"><figure><img src="assets/news-3.svg" alt="Graphique du budget participatif." width="400" height="220" style="width:100%"><figcaption>Les projets lauréats du budget participatif.</figcaption></figure></div>
+                </div>
+                <div class="controls">
+                    <button class="btn secondary" type="button" data-carousel-prev>Précédente</button>
+                    <button class="btn secondary" type="button" data-carousel-toggle aria-pressed="false">Mettre en pause</button>
+                    <button class="btn secondary" type="button" data-carousel-next>Suivante</button>
+                    <p data-carousel-status class="sr-only" aria-live="polite"></p>
+                </div>
+            </div>
+
+            <h2>Animation de test</h2>
+            <figure>
+                <img src="assets/animation.gif" alt="Animation : un rectangle bleu traverse l'image de gauche à droite." width="240" height="96">
+                <figcaption>Un GIF animé, pour vérifier l'outil « Arrêter les animations ». <span class="pulse" aria-hidden="true"></span></figcaption>
+            </figure>
+
+            <h2>Questions fréquentes</h2>
+            <details><summary>Comment obtenir une attestation de domicile ?</summary><p>La mairie ne délivre plus d'attestation de domicile depuis 2000. Un justificatif de moins de trois mois (facture d'énergie, avis d'imposition) suffit dans la plupart des démarches.</p></details>
+            <details><summary>Où déposer mes encombrants ?</summary><p>La déchetterie intercommunale, chemin des Prés, est ouverte du mardi au samedi. Un enlèvement à domicile est possible sur rendez-vous pour les personnes de plus de 70 ans ou en situation de handicap.</p></details>
+            <details><summary>Le widget d'accessibilité enregistre-t-il mes données ?</summary><p>Non. Vos réglages sont gardés dans votre navigateur uniquement. La traduction automatique, si vous l'utilisez, envoie le texte de la page au service de traduction.</p></details>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="cols">
+                <section aria-labelledby="f-mairie">
+                    <h2 id="f-mairie">Mairie de Valbrune</h2>
+                    <address>1 place de la République<br>99000 Valbrune (commune fictive)</address>
+                    <p>Du lundi au vendredi de 8 h 30 à 17 h 30,<br>le samedi de 9 h à 12 h.</p>
+                </section>
+                <section aria-labelledby="f-liens">
+                    <h2 id="f-liens">Liens utiles</h2>
+                    <ul>
+                        <li><a href="demarches.html">Toutes les démarches</a></li>
+                        <li><a href="actualites.html">Actualités</a></li>
+                        <li><a href="accessibilite.html">Accessibilité : partiellement conforme</a></li>
+                    </ul>
+                </section>
+                <section aria-labelledby="f-suivre">
+                    <h2 id="f-suivre">Nous suivre</h2>
+                    <ul>
+                        <li><a href="#contenu">Lettre d'information</a></li>
+                        <li><a href="#contenu">Flux RSS des actualités</a></li>
+                    </ul>
+                </section>
+            </div>
+            <p class="legal">© 2026 Ville de Valbrune – site fictif réalisé pour tester un widget d'accessibilité. Aucune démarche réelle n'est traitée.</p>
+        </div>
+    </footer>
+    <script src="assets/site.js" defer></script>
+</body>
+</html>

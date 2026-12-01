@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demande d'acte d'état civil – Ville de Valbrune</title>
+    <meta name="description" content="Site de test du widget d'accessibilité : commune fictive de Valbrune.">
+    <link rel="icon" href="assets/logo.svg">
+    <link rel="stylesheet" href="assets/site.css">
+    <!-- Widget d'accessibilité : une seule ligne à ajouter dans le layout du site. -->
+    <script src="../dist/sienna.js" data-asw-statement="accessibilite.html" defer></script>
+</head>
+<body>
+    <nav class="skip-links" aria-label="Accès rapide">
+        <a href="#contenu">Aller au contenu</a>
+        <a href="#menu">Aller au menu</a>
+        <a href="#recherche">Aller à la recherche</a>
+    </nav>
+
+    <header>
+    <div class="topbar">
+        <div class="container">
+            <span>Site de démonstration – commune fictive</span>
+            <span><a href="tel:+33100000000">01 00 00 00 00</a> · Mairie ouverte du lundi au samedi</span>
+        </div>
+    </div>
+
+    <div class="site-header">
+        <div class="container">
+            <a class="brand" href="index.html">
+                <img src="assets/logo.svg" alt="" width="56" height="56">
+                <span><strong>Ville de Valbrune</strong><span>Mairie et services publics</span></span>
+            </a>
+            <form class="search" role="search" action="index.html">
+                <label class="sr-only" for="recherche">Rechercher sur le site</label>
+                <input id="recherche" name="q" type="search" placeholder="Rechercher une démarche, un service…" autocomplete="off">
+                <button type="submit">Rechercher</button>
+            </form>
+        </div>
+    </div>
+    </header>
+
+    <nav class="main-nav" id="menu" aria-label="Menu principal">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="demarches.html" aria-current="page">Démarches</a></li>
+                <li><a href="actualites.html">Actualités</a></li>
+                <li><a href="application.html">Espace agents</a></li>
+                <li><a href="accessibilite.html">Accessibilité</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="contenu" tabindex="-1">
+        <div class="container">
+
+            <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="demarches.html">Démarches</a></li><li aria-current="page">Acte d'état civil</li></ol></nav>
+            <h1>Demande d'acte d'état civil</h1>
+            <p class="lead">Recevez gratuitement une copie d'acte de naissance, de mariage ou de décès enregistré à Valbrune.</p>
+            <p>Tous les champs sont obligatoires, sauf mention « facultatif ». Durée : 5 minutes environ.</p>
+
+            <div id="error-summary" class="error-summary" tabindex="-1" hidden>
+                <h2 style="margin-top:0">Le formulaire contient des erreurs</h2>
+                <ul></ul>
+            </div>
+            <div id="form-success" class="success" tabindex="-1" hidden>
+                <h2 style="margin-top:0">Demande envoyée</h2>
+                <p>Votre numéro de suivi : <strong id="ref"></strong>. Vous recevrez l'acte par courrier sous 10 jours ouvrés.</p>
+            </div>
+
+            <form class="form" data-validate novalidate>
+                <fieldset>
+                    <legend>Acte demandé</legend>
+                    <div class="field" role="radiogroup" aria-labelledby="type-label">
+                        <span class="label" id="type-label">Type d'acte</span>
+                        <p class="choice"><input type="radio" name="type" id="type-n" value="naissance" checked><label for="type-n">Naissance</label></p>
+                        <p class="choice"><input type="radio" name="type" id="type-m" value="mariage"><label for="type-m">Mariage</label></p>
+                        <p class="choice"><input type="radio" name="type" id="type-d" value="deces"><label for="type-d">Décès</label></p>
+                    </div>
+                    <div class="field">
+                        <label for="format">Format</label>
+                        <span class="help" id="format-help">La copie intégrale reprend toutes les mentions de l'acte.</span>
+                        <select id="format" aria-describedby="format-help">
+                            <option>Copie intégrale</option>
+                            <option>Extrait avec filiation</option>
+                            <option>Extrait sans filiation</option>
+                            <option>Extrait plurilingue</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="date-acte">Date de l'événement</label>
+                        <span class="help" id="date-help">Format attendu : jj/mm/aaaa.</span>
+                        <input id="date-acte" type="date" aria-describedby="date-help date-acte-error" required data-required="Indiquez la date de l'événement.">
+                        <p class="error" id="date-acte-error" hidden></p>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Personne concernée</legend>
+                    <div class="field">
+                        <label for="nom">Nom de naissance</label>
+                        <input id="nom" autocomplete="family-name" aria-describedby="nom-error" required data-required="Indiquez le nom de naissance.">
+                        <p class="error" id="nom-error" hidden></p>
+                    </div>
+                    <div class="field">
+                        <label for="prenoms">Prénoms</label>
+                        <span class="help" id="prenoms-help">Dans l'ordre de l'état civil, séparés par des virgules.</span>
+                        <input id="prenoms" autocomplete="given-name" aria-describedby="prenoms-help prenoms-error" required data-required="Indiquez au moins un prénom.">
+                        <p class="error" id="prenoms-error" hidden></p>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Vos coordonnées</legend>
+                    <div class="field">
+                        <label for="email">Adresse électronique</label>
+                        <span class="help" id="email-help">Exemple : prenom.nom@exemple.fr</span>
+                        <input id="email" type="email" autocomplete="email" aria-describedby="email-help email-error" required data-required="Indiquez votre adresse électronique." data-invalid="L'adresse électronique doit contenir un @, par exemple prenom.nom@exemple.fr.">
+                        <p class="error" id="email-error" hidden></p>
+                    </div>
+                    <div class="field">
+                        <label for="tel">Téléphone (facultatif)</label>
+                        <input id="tel" type="tel" autocomplete="tel">
+                    </div>
+                    <div class="field">
+                        <label for="adresse">Adresse postale d'envoi</label>
+                        <textarea id="adresse" rows="3" autocomplete="street-address" aria-describedby="adresse-error" required data-required="Indiquez l'adresse où envoyer l'acte."></textarea>
+                        <p class="error" id="adresse-error" hidden></p>
+                    </div>
+                    <div class="field">
+                        <label for="motif">Motif de la demande (facultatif)</label>
+                        <textarea id="motif" rows="4" placeholder="Par exemple : demande de passeport, mariage, succession…"></textarea>
+                    </div>
+                </fieldset>
+
+                <div class="field">
+                    <p class="choice"><input type="checkbox" id="rgpd" required aria-describedby="rgpd-error" data-required="Acceptez le traitement de vos données pour continuer."><label for="rgpd">J'accepte que mes données soient utilisées pour traiter ma demande.</label></p>
+                    <p class="error" id="rgpd-error" hidden></p>
+                </div>
+                <button class="btn" type="submit">Envoyer la demande</button>
+            </form>
+
+            <h2>Autres démarches</h2>
+            <div class="grid">
+                <article class="card"><div class="body"><span class="tag">Citoyenneté</span><h3><a href="demarches.html">Recensement citoyen</a></h3><p>Les jeunes de 16 ans doivent se faire recenser dans les 3 mois.</p></div></article>
+                <article class="card"><div class="body"><span class="tag">Urbanisme</span><h3><a href="demarches.html">Permis de construire</a></h3><p>Déposez votre dossier d'urbanisme en ligne.</p></div></article>
+                <article class="card"><div class="body"><span class="tag">Vie associative</span><h3><a href="demarches.html">Location de salle</a></h3><p>Réservez une salle municipale pour un événement associatif.</p></div></article>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="cols">
+                <section aria-labelledby="f-mairie">
+                    <h2 id="f-mairie">Mairie de Valbrune</h2>
+                    <address>1 place de la République<br>99000 Valbrune (commune fictive)</address>
+                    <p>Du lundi au vendredi de 8 h 30 à 17 h 30,<br>le samedi de 9 h à 12 h.</p>
+                </section>
+                <section aria-labelledby="f-liens">
+                    <h2 id="f-liens">Liens utiles</h2>
+                    <ul>
+                        <li><a href="demarches.html">Toutes les démarches</a></li>
+                        <li><a href="actualites.html">Actualités</a></li>
+                        <li><a href="accessibilite.html">Accessibilité : partiellement conforme</a></li>
+                    </ul>
+                </section>
+                <section aria-labelledby="f-suivre">
+                    <h2 id="f-suivre">Nous suivre</h2>
+                    <ul>
+                        <li><a href="#contenu">Lettre d'information</a></li>
+                        <li><a href="#contenu">Flux RSS des actualités</a></li>
+                    </ul>
+                </section>
+            </div>
+            <p class="legal">© 2026 Ville de Valbrune – site fictif réalisé pour tester un widget d'accessibilité. Aucune démarche réelle n'est traitée.</p>
+        </div>
+    </footer>
+    <script src="assets/site.js" defer></script>
+</body>
+</html>
