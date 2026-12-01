@@ -2,11 +2,11 @@
 
 ## 1. Récupérer le script
 
-Téléchargez la dernière version depuis les [releases GitHub](https://github.com/jules-crevoisier/prisme/releases), ou construisez-la :
+Téléchargez la dernière version depuis les [releases GitHub](https://github.com/jules-crevoisier/phare/releases), ou construisez-la :
 
 ```bash
-git clone https://github.com/jules-crevoisier/prisme.git
-cd prisme
+git clone https://github.com/jules-crevoisier/phare.git
+cd phare
 npm ci
 npm run build
 ```
@@ -15,17 +15,17 @@ Le dossier `dist/` contient tout ce qu'il faut publier :
 
 ```
 dist/
-  prisme.js        le widget (minifié)
-  prisme.js.map    pour le débogage
+  phare.js        le widget (minifié)
+  phare.js.map    pour le débogage
   locales/         les textes du menu dans 50 langues, chargés à la demande
 ```
 
-Copiez ce dossier dans les fichiers publics de votre site, par exemple sous `/assets/prisme/`.
+Copiez ce dossier dans les fichiers publics de votre site, par exemple sous `/assets/phare/`.
 
 ## 2. Ajouter la balise
 
 ```html
-<script src="/assets/prisme/prisme.js"
+<script src="/assets/phare/phare.js"
         data-asw-statement="/accessibilite"
         defer></script>
 ```
@@ -42,7 +42,7 @@ Placez la balise dans le layout de base, avant `</head>` :
 
 ```twig
 {# templates/base.html.twig #}
-<script src="{{ asset('prisme/prisme.js') }}"
+<script src="{{ asset('phare/phare.js') }}"
         data-asw-statement="{{ path('accessibilite') }}"
         defer></script>
 ```
@@ -51,10 +51,10 @@ Placez la balise dans le layout de base, avant `</head>` :
 
 ## Angular
 
-Copiez `dist/` dans `src/assets/prisme/`, puis ajoutez dans `src/index.html` :
+Copiez `dist/` dans `src/assets/phare/`, puis ajoutez dans `src/index.html` :
 
 ```html
-<script src="assets/prisme/prisme.js" defer></script>
+<script src="assets/phare/phare.js" defer></script>
 ```
 
 Les changements de route et le contenu rendu par les composants sont suivis automatiquement : la taille du texte, la traduction et l'arrêt des GIF s'appliquent aussi aux nouvelles vues.

@@ -2,7 +2,7 @@
 
 ## 3.0.0 — 2026-12-01
 
-Première version de Prisme, réécriture complète de Sienna 2.
+Première version de Phare (publiée un temps sous le nom de Prisme), réécriture complète de Sienna 2.
 
 ### Ajouts
 
@@ -23,4 +23,4 @@ Première version de Prisme, réécriture complète de Sienna 2.
 - Menu en Shadow DOM, dialogue modal accessible (APG), contrôles ARIA standard.
 - 25 Ko compressés au lieu de 203 Ko minifiés : seul le français est inclus, les autres langues se chargent à la demande.
 - Prise en charge de Symfony Turbo, Angular et des applications à une page.
-- API exposée sous `window.Prisme` ; `window.Sienna` et `window.SiennaConfig` restent lus.
+- API exposée sous `window.Phare` ; les anciens noms `window.Prisme`, `window.Sienna`, `PrismeConfig` et `SiennaConfig` restent lus.

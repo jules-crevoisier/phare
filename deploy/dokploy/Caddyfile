@@ -1,4 +1,4 @@
-# Sert le site de Prisme (VitePress, docs/.vitepress/dist) derrière Traefik (Dokploy).
+# Sert le site de Phare (VitePress, docs/.vitepress/dist) derrière Traefik (Dokploy).
 # Traefik termine le TLS et transmet en HTTP : pas de HTTPS automatique ici,
 # pas d'API d'admin, rien à écrire sur disque (voir docker-compose.yml).
 

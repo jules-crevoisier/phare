@@ -1,6 +1,6 @@
 # Accessibilité du widget
 
-Un menu d'accessibilité doit être accessible lui-même. Voici comment Prisme s'y prend, et comment c'est vérifié.
+Un menu d'accessibilité doit être accessible lui-même. Voici comment Phare s'y prend, et comment c'est vérifié.
 
 ## Engagements
 
@@ -51,4 +51,4 @@ Chaque modification passe une suite de 33 tests de bout en bout (Playwright + ax
 - Le filtre « niveaux de gris » ne peut pas être annulé pour le menu, qui passe alors lui aussi en gris (il reste lisible).
 - Les GIF d'un autre domaine sont figés sur leur première image quand elle peut être dessinée ; sinon, ils continuent de s'animer.
 
-Une difficulté avec le widget ? [Ouvrez une issue](https://github.com/jules-crevoisier/prisme/issues).
+Une difficulté avec le widget ? [Ouvrez une issue](https://github.com/jules-crevoisier/phare/issues).

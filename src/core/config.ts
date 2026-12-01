@@ -1,5 +1,5 @@
 /**
- * Réglages d'intégration. Ils viennent de window.PrismeConfig (ou SiennaConfig),
+ * Réglages d'intégration. Ils viennent de window.PhareConfig (ou PrismeConfig, SiennaConfig),
  * puis des attributs data-asw-* de la balise script (prioritaires).
  */
 
@@ -78,7 +78,7 @@ function attr(name: string): string | undefined {
  * @returns Configuration complète
  */
 export function readConfig(): Config {
-    const external = (window.PrismeConfig ?? window.SiennaConfig ?? {}) as Partial<Config>;
+    const external = (window.PhareConfig ?? window.PrismeConfig ?? window.SiennaConfig ?? {}) as Partial<Config>;
     const merged: Config = { ...config, ...definedOnly(external) };
 
     const side = attr("position") ?? merged.position;

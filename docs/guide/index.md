@@ -1,6 +1,6 @@
 # Présentation
 
-Prisme est un menu d'accessibilité à ajouter sur n'importe quel site ou application web. Les visiteurs l'ouvrent par un bouton rond (ou <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>A</kbd>), et adaptent la page à leurs besoins : taille du texte, contraste, police, lecture vocale, guide de lecture…
+Phare est un menu d'accessibilité à ajouter sur n'importe quel site ou application web. Les visiteurs l'ouvrent par un bouton rond (ou <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>A</kbd>), et adaptent la page à leurs besoins : taille du texte, contraste, police, lecture vocale, guide de lecture…
 
 ::: tip Essayez-le
 Le widget est chargé sur ce site : le bouton est en bas à droite de l'écran.
@@ -27,7 +27,7 @@ Le détail est dans [Outils et profils](./fonctions).
 
 ## Ce qu'il ne fait pas
 
-Un menu d'accessibilité **aide** les visiteurs, mais il ne rend pas un site conforme au RGAA ou aux WCAG à lui seul. Les images sans alternative, les formulaires sans étiquette ou les pages impossibles à parcourir au clavier doivent être corrigés dans le site. Prisme vient en complément de ce travail.
+Un menu d'accessibilité **aide** les visiteurs, mais il ne rend pas un site conforme au RGAA ou aux WCAG à lui seul. Les images sans alternative, les formulaires sans étiquette ou les pages impossibles à parcourir au clavier doivent être corrigés dans le site. Phare vient en complément de ce travail.
 
 ## Points forts techniques
 
@@ -38,4 +38,4 @@ Un menu d'accessibilité **aide** les visiteurs, mais il ne rend pas un site con
 
 ## Origine
 
-Prisme part de [Sienna](https://github.com/bennyluk/Sienna-Accessibility-Widget), un widget libre de Benny Luk, entièrement réécrit en version 3 par Jules Crevoisier. Les deux sont publiés sous licence MIT.
+Phare part de [Sienna](https://github.com/bennyluk/Sienna-Accessibility-Widget), un widget libre de Benny Luk, entièrement réécrit en version 3 par Jules Crevoisier. Les deux sont publiés sous licence MIT.

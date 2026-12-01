@@ -2,15 +2,15 @@ import { defineConfig } from 'vitepress'
 import type { HeadConfig } from 'vitepress'
 
 /**
- * Site public de Prisme : page de présentation + documentation.
- * Publié sur GitHub Pages, sous /prisme/ (modifiable avec PRISME_BASE).
+ * Site public de Phare : page de présentation + documentation.
+ * Publié sur GitHub Pages, sous /phare/ (modifiable avec PHARE_BASE).
  *
  * Aucune ressource externe : police auto-hébergée (Atkinson Hyperlegible, SIL OFL),
  * pas de statistiques. Le widget lui-même est chargé sur chaque page, pour l'essayer.
  */
 
-const base = (process.env.PRISME_BASE ?? '/prisme/').replace(/\/?$/, '/')
-const repoUrl = 'https://github.com/jules-crevoisier/prisme'
+const base = (process.env.PHARE_BASE ?? '/phare/').replace(/\/?$/, '/')
+const repoUrl = 'https://github.com/jules-crevoisier/phare'
 
 const head: HeadConfig[] = [
   ['link', { rel: 'icon', href: `${base}favicon.svg`, type: 'image/svg+xml' }],
@@ -18,10 +18,10 @@ const head: HeadConfig[] = [
   ['meta', { name: 'theme-color', content: '#121828', media: '(prefers-color-scheme: dark)' }],
   ['meta', { property: 'og:type', content: 'website' }],
   ['meta', { property: 'og:locale', content: 'fr_FR' }],
-  ['meta', { property: 'og:site_name', content: 'Prisme' }],
+  ['meta', { property: 'og:site_name', content: 'Phare' }],
   // Le widget, sur toutes les pages : la documentation sert aussi de démonstration.
   ['script', {
-    src: `${base}dist/prisme.js`,
+    src: `${base}dist/phare.js`,
     defer: '',
     'data-asw-statement': `${base}guide/accessibilite`,
     'data-asw-lang': 'fr'
@@ -30,8 +30,8 @@ const head: HeadConfig[] = [
 
 export default defineConfig({
   lang: 'fr-FR',
-  title: 'Prisme',
-  titleTemplate: ':title · Prisme',
+  title: 'Phare',
+  titleTemplate: ':title · Phare',
   description: "Widget d'accessibilité libre, léger et conforme WCAG 2.2 AA, à ajouter en une ligne sur n'importe quel site.",
   base,
   cleanUrls: true,
@@ -55,7 +55,7 @@ export default defineConfig({
 
   themeConfig: {
     logo: { src: '/logo.svg', alt: '' },
-    siteTitle: 'Prisme',
+    siteTitle: 'Phare',
 
     nav: [
       { text: 'Guide', link: '/guide/', activeMatch: '^/guide/' },
@@ -94,7 +94,7 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: repoUrl, ariaLabel: 'Dépôt des sources de Prisme sur GitHub' }
+      { icon: 'github', link: repoUrl, ariaLabel: 'Dépôt des sources de Phare sur GitHub' }
     ],
 
     editLink: {

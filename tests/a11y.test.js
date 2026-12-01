@@ -82,7 +82,7 @@ function findChromium() {
 async function open(context, base, page = "index.html") {
     const tab = await context.newPage();
     await tab.goto(`${base}/demo/${page}`);
-    await tab.waitForFunction(() => window.Prisme && document.getElementById("asw-widget-host")?.shadowRoot?.querySelector(".launcher"));
+    await tab.waitForFunction(() => window.Phare && document.getElementById("asw-widget-host")?.shadowRoot?.querySelector(".launcher"));
     return tab;
 }
 
@@ -128,7 +128,7 @@ async function main() {
     }
     await test("menu ouvert : aucune violation dans le widget", async () => {
         const tab = await open(context, base);
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         const violations = await axe(tab, "#asw-widget-host");
         await tab.screenshot({ path: path.join(SHOTS, "menu-ouvert.png") });
         await tab.close();
@@ -136,7 +136,7 @@ async function main() {
     });
     await test("vue « structure de la page » : aucune violation", async () => {
         const tab = await open(context, base, "actualites.html");
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         await clickTile(tab, "Structure de la page");
         const violations = await axe(tab, "#asw-widget-host");
         await tab.screenshot({ path: path.join(SHOTS, "structure.png") });
@@ -176,11 +176,11 @@ async function main() {
     });
     await test("flèches dans un groupe de choix : déplacent et appliquent", async () => {
         const tab = await open(context, base);
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         await tab.locator("#asw-widget-host [role=radiogroup][aria-label='Couleurs et contraste'] [aria-checked=true]").focus();
         await tab.keyboard.press("ArrowRight");
         const color = await tab.evaluate(() => JSON.parse(localStorage.getItem("asw-settings")).manual.color);
-        await tab.evaluate(() => window.Prisme.reset());
+        await tab.evaluate(() => window.Phare.reset());
         await tab.close();
         assert(color === "dark", `mode obtenu : ${color}`);
     });
@@ -189,12 +189,12 @@ async function main() {
     await test("taille du texte : +20 % sur les paragraphes, puis retour à l'original", async () => {
         const tab = await open(context, base, "actualites.html");
         const before = await tab.evaluate(() => parseFloat(getComputedStyle(document.querySelector("article p:not(.lead)")).fontSize));
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         await clickTile(tab, "Agrandir la taille du texte");
         await clickTile(tab, "Agrandir la taille du texte");
         const after = await tab.evaluate(() => parseFloat(getComputedStyle(document.querySelector("article p:not(.lead)")).fontSize));
         const output = (await shadow(tab, ".stepper output")).text;
-        await tab.evaluate(() => window.Prisme.reset());
+        await tab.evaluate(() => window.Phare.reset());
         const reset = await tab.evaluate(() => parseFloat(getComputedStyle(document.querySelector("article p:not(.lead)")).fontSize));
         await tab.close();
         assert(Math.abs(after - before * 1.2) < 0.6, `${before}px → ${after}px`);
@@ -215,7 +215,7 @@ async function main() {
     for (const [label, check] of toggles) {
         await test(`${label} : s'active, s'annonce et se désactive`, async () => {
             const tab = await open(context, base);
-            await tab.evaluate(() => window.Prisme.open());
+            await tab.evaluate(() => window.Phare.open());
             await clickTile(tab, label);
             const on = await tab.evaluate(check);
             const pressed = await tab.locator("#asw-widget-host").getByRole("button", { name: label }).first().getAttribute("aria-pressed");
@@ -233,18 +233,18 @@ async function main() {
 
     await test("contraste sombre : fond noir, texte blanc, menu intact", async () => {
         const tab = await open(context, base);
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         await tab.locator("#asw-widget-host").getByRole("radio", { name: "Contraste sombre" }).click();
         const colors = await tab.evaluate(() => [getComputedStyle(document.body).backgroundColor, getComputedStyle(document.querySelector("main p")).color]);
         await tab.waitForTimeout(400);
         await tab.screenshot({ path: path.join(SHOTS, "contraste-sombre.png") });
-        await tab.evaluate(() => window.Prisme.reset());
+        await tab.evaluate(() => window.Phare.reset());
         await tab.close();
         assert(colors[0] === "rgb(0, 0, 0)" && colors[1] === "rgb(255, 255, 255)", colors.join(" / "));
     });
     await test("arrêter les animations : GIF figé, bandeau immobile", async () => {
         const tab = await open(context, base);
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         await clickTile(tab, "Arrêter les animations");
         await tab.waitForTimeout(300);
         const state = await tab.evaluate(() => ({
@@ -252,7 +252,7 @@ async function main() {
             canvas: document.querySelectorAll("canvas").length,
             ticker: getComputedStyle(document.querySelector(".ticker p")).animationDuration
         }));
-        await tab.evaluate(() => window.Prisme.reset());
+        await tab.evaluate(() => window.Phare.reset());
         const restored = await tab.evaluate(() => document.querySelectorAll("canvas").length);
         await tab.close();
         assert(state.gif === "none" && state.canvas === 1, JSON.stringify(state));
@@ -261,7 +261,7 @@ async function main() {
     });
     await test("profil Dyslexie : combine police, espacement, interligne et guide", async () => {
         const tab = await open(context, base);
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         await clickTile(tab, "Dyslexie");
         const s = await tab.evaluate(() => JSON.parse(localStorage.getItem("asw-settings")));
         const font = await tab.evaluate(() => getComputedStyle(document.querySelector("main p")).fontFamily);
@@ -274,20 +274,20 @@ async function main() {
     });
     await test("réglages mémorisés d'une page à l'autre", async () => {
         const tab = await open(context, base);
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         await clickTile(tab, "Surligner les liens");
         await tab.goto(`${base}/demo/demarches.html`);
-        await tab.waitForFunction(() => window.Prisme);
+        await tab.waitForFunction(() => window.Phare);
         const on = await tab.evaluate(() => getComputedStyle(document.querySelector("main a[href]")).backgroundColor);
         const badge = await shadow(tab, ".badge");
-        await tab.evaluate(() => window.Prisme.reset());
+        await tab.evaluate(() => window.Phare.reset());
         await tab.close();
         assert(on === "rgb(255, 235, 59)", on);
         assert(badge && !badge.hidden, "pas de pastille « réglages actifs » sur le bouton");
     });
     await test("structure de la page : un titre amène le focus au bon endroit", async () => {
         const tab = await open(context, base, "actualites.html");
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         await clickTile(tab, "Structure de la page");
         await tab.locator("#asw-widget-host .list button", { hasText: "Inauguration le 12 décembre" }).click();
         const focused = await tab.evaluate(() => document.activeElement?.textContent);
@@ -298,14 +298,14 @@ async function main() {
     console.log("\nContenu dynamique (appli à une page)");
     await test("le texte ajouté après coup est agrandi lui aussi", async () => {
         const tab = await open(context, base, "application.html");
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         await clickTile(tab, "Agrandir la taille du texte");
         await clickTile(tab, "Agrandir la taille du texte");
-        await tab.evaluate(() => window.Prisme.close());
+        await tab.evaluate(() => window.Phare.close());
         await tab.evaluate(() => { location.hash = "#/dossiers"; });
         await tab.waitForTimeout(500);
         const size = await tab.evaluate(() => parseFloat(getComputedStyle(document.querySelector("#rows td")).fontSize));
-        await tab.evaluate(() => window.Prisme.reset());
+        await tab.evaluate(() => window.Phare.reset());
         await tab.close();
         assert(Math.abs(size - 15.2 * 1.2) < 0.6, `taille des cellules : ${size}px`);
     });
@@ -327,7 +327,7 @@ async function main() {
     await test("traduit la page, suit le contenu ajouté, puis rétablit l'original", async () => {
         const tab = await context.newPage();
         await tab.addInitScript(() => {
-            window.PrismeConfig = { translateProvider: "endpoint", translateUrl: "/api/translate" };
+            window.PhareConfig = { translateProvider: "endpoint", translateUrl: "/api/translate" };
         });
         let calls = 0;
         await tab.route("**/api/translate", async (route) => {
@@ -336,15 +336,15 @@ async function main() {
             await route.fulfill({ json: { translations: body.texts.map((text) => `[${body.target}] ${text}`) } });
         });
         await tab.goto(`${base}/demo/application.html`);
-        await tab.waitForFunction(() => window.Prisme);
-        await tab.evaluate(() => window.Prisme.translate("en"));
+        await tab.waitForFunction(() => window.Phare);
+        await tab.evaluate(() => window.Phare.translate("en"));
         const h1 = await tab.evaluate(() => document.querySelector("h1").textContent);
         const lang = await tab.evaluate(() => document.documentElement.lang);
         const placeholder = await tab.evaluate(() => document.getElementById("recherche").placeholder);
         await tab.evaluate(() => { location.hash = "#/dossiers"; });
         await tab.waitForTimeout(600);
         const caption = await tab.evaluate(() => document.querySelector("caption").textContent);
-        await tab.evaluate(() => window.Prisme.restoreTranslation());
+        await tab.evaluate(() => window.Phare.restoreTranslation());
         const restored = await tab.evaluate(() => [document.querySelector("caption").textContent, document.documentElement.lang]);
         await tab.close();
         assert(h1.startsWith("[en] "), `titre : ${h1}`);
@@ -357,14 +357,14 @@ async function main() {
     await test("bouton langue : liste accessible, recherche, traduction et Échap", async () => {
         const tab = await context.newPage();
         await tab.addInitScript(() => {
-            window.PrismeConfig = { translateProvider: "endpoint", translateUrl: "/api/translate" };
+            window.PhareConfig = { translateProvider: "endpoint", translateUrl: "/api/translate" };
         });
         await tab.route("**/api/translate", async (route) => {
             const body = route.request().postDataJSON();
             await route.fulfill({ json: { translations: body.texts.map((text) => `[${body.target}] ${text}`) } });
         });
         await tab.goto(`${base}/demo/index.html`);
-        await tab.waitForFunction(() => window.Prisme);
+        await tab.waitForFunction(() => window.Phare);
         const langButton = tab.locator("#asw-widget-host .lang-btn");
         await langButton.click();
         const violations = await axe(tab, "#asw-widget-host");
@@ -379,7 +379,7 @@ async function main() {
             const root = document.getElementById("asw-widget-host").shadowRoot;
             return { hidden: root.querySelector(".lang-popup").hidden, focus: root.activeElement?.className, code: root.querySelector(".lang-code").textContent };
         });
-        await tab.evaluate(() => window.Prisme.restoreTranslation());
+        await tab.evaluate(() => window.Phare.restoreTranslation());
         await tab.close();
         assert(!violations.length, violations.join("\n"));
         assert(visible === 1, `${visible} langue(s) pour « espa »`);
@@ -389,7 +389,7 @@ async function main() {
     await test("le widget lui-même n'est jamais envoyé à la traduction", async () => {
         const tab = await context.newPage();
         await tab.addInitScript(() => {
-            window.PrismeConfig = { translateProvider: "endpoint", translateUrl: "/api/translate" };
+            window.PhareConfig = { translateProvider: "endpoint", translateUrl: "/api/translate" };
         });
         const sent = [];
         await tab.route("**/api/translate", async (route) => {
@@ -398,8 +398,8 @@ async function main() {
             await route.fulfill({ json: { translations: body.texts } });
         });
         await tab.goto(`${base}/demo/index.html`);
-        await tab.waitForFunction(() => window.Prisme);
-        await tab.evaluate(() => window.Prisme.translate("de"));
+        await tab.waitForFunction(() => window.Phare);
+        await tab.evaluate(() => window.Phare.translate("de"));
         await tab.close();
         assert(!sent.some((text) => /Réinitialiser|Taille du texte|Masque de lecture/.test(text)), "des textes du menu ont été envoyés");
     });
@@ -409,7 +409,7 @@ async function main() {
         const hits = [];
         const tab = await context.newPage();
         await tab.addInitScript(() => {
-            window.PrismeConfig = { statsUrl: "/stats.gif" };
+            window.PhareConfig = { statsUrl: "/stats.gif" };
             sessionStorage.clear();
         });
         await tab.route("**/stats.gif*", async (route) => {
@@ -417,11 +417,11 @@ async function main() {
             await route.fulfill({ status: 204 });
         });
         await tab.goto(`${base}/demo/index.html`);
-        await tab.waitForFunction(() => window.Prisme);
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.waitForFunction(() => window.Phare);
+        await tab.evaluate(() => window.Phare.open());
         await clickTile(tab, "Surligner les liens");
         await clickTile(tab, "Dyslexie");
-        await tab.evaluate(() => window.Prisme.reset());
+        await tab.evaluate(() => window.Phare.reset());
         await tab.waitForTimeout(300);
         await tab.close();
         const events = hits.map((hit) => [hit.url.searchParams.get("e"), hit.url.searchParams.get("k"), hit.url.searchParams.get("v")].filter(Boolean).join(":"));
@@ -437,15 +437,15 @@ async function main() {
         let count = 0;
         await quiet.addInitScript(() => {
             Object.defineProperty(navigator, "doNotTrack", { get: () => "1" });
-            window.PrismeConfig = { statsUrl: "/stats.gif" };
+            window.PhareConfig = { statsUrl: "/stats.gif" };
         });
         await quiet.route("**/stats.gif*", async (route) => {
             count++;
             await route.fulfill({ status: 204 });
         });
         await quiet.goto(`${base}/demo/index.html`);
-        await quiet.waitForFunction(() => window.Prisme);
-        await quiet.evaluate(() => window.Prisme.open());
+        await quiet.waitForFunction(() => window.Phare);
+        await quiet.evaluate(() => window.Phare.open());
         await quiet.waitForTimeout(200);
         await dnt.close();
         assert(count === 0, `${count} appel(s) malgré Do Not Track`);
@@ -455,7 +455,7 @@ async function main() {
     await test("mobile 375 px : menu plein écran, pas de défilement horizontal", async () => {
         const mobile = await browser.newContext({ viewport: { width: 375, height: 740 }, locale: "fr-FR", isMobile: true, hasTouch: true });
         const tab = await open(mobile, base);
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         const box = await tab.evaluate(() => {
             const rect = document.getElementById("asw-widget-host").shadowRoot.querySelector(".panel").getBoundingClientRect();
             // Éléments de la page qui dépassent l'écran, pour expliquer un éventuel échec.
@@ -486,7 +486,7 @@ async function main() {
     });
     await test("menu en anglais : chargement du fichier de langue", async () => {
         const tab = await open(context, base);
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         await tab.locator("#asw-widget-host #asw-menu-lang").selectOption("de");
         await tab.waitForTimeout(400);
         const title = await tab.evaluate(() => document.getElementById("asw-widget-host").shadowRoot.getElementById("asw-title").textContent);
@@ -497,7 +497,7 @@ async function main() {
     await test("Windows contraste élevé (forced-colors) : menu lisible", async () => {
         const forced = await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: "fr-FR", forcedColors: "active" });
         const tab = await open(forced, base);
-        await tab.evaluate(() => window.Prisme.open());
+        await tab.evaluate(() => window.Phare.open());
         await tab.waitForTimeout(400);
         await tab.screenshot({ path: path.join(SHOTS, "forced-colors.png") });
         await forced.close();

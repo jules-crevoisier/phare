@@ -1,7 +1,7 @@
 /*
- * Identité de Prisme, sœur de celle de Colombe : même papier, même encre bleu nuit,
+ * Identité de Phare, sœur de celle de Colombe : même papier, même encre bleu nuit,
  * mêmes polices (Newsreader et Instrument Sans, auto-hébergées). Ce qui change :
- * le prisme de papier plié, et son spectre — vermillon, ocre, sauge — en accent rare.
+ * le phare de papier plié, sa lanterne ocre et ses bandes vermillon, en accents rares.
  *
  * Contrastes mesurés (WCAG AA) — clair : texte/papier 14,1 · atténué/papier 5,6 ·
  * encre/papier 9,4 · vermillon (titres ≥ 28 px)/papier 5,2.
@@ -9,20 +9,20 @@
  */
 
 :root {
-  --prisme-serif: 'Newsreader Variable', ui-serif, Georgia, 'Times New Roman', serif;
-  --prisme-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --phare-serif: 'Newsreader Variable', ui-serif, Georgia, 'Times New Roman', serif;
+  --phare-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --prisme-paper: #f4f1ea;
-  --prisme-sheet: #fdfcf8;
-  --prisme-ink: #1f3a8a;
-  --prisme-night: #0d1324;
-  --prisme-accent: #e0603f;
+  --phare-paper: #f4f1ea;
+  --phare-sheet: #fdfcf8;
+  --phare-ink: #1f3a8a;
+  --phare-night: #0d1324;
+  --phare-accent: #e0603f;
   /* Vermillon lisible sur papier, réservé aux titres (≥ 28 px). */
-  --prisme-accent-text: #b23a1e;
-  --prisme-line: #e2dccf;
-  --prisme-line-strong: #cfc8b8;
+  --phare-accent-text: #b23a1e;
+  --phare-line: #e2dccf;
+  --phare-line-strong: #cfc8b8;
 
-  /* Facettes du prisme et rayons du spectre. */
+  /* Facettes du phare, lumière de la lanterne et bandes de la tour. */
   --facet-1: #ffffff;
   --facet-2: #eef3fd;
   --facet-3: #c9d7f7;
@@ -33,10 +33,10 @@
   --ray-2: #e2a53a;
   --ray-3: #6e8e73;
 
-  --prisme-shadow-sheet: 0 1px 0 rgb(26 34 51 / 0.04), 0 12px 32px -18px rgb(26 34 51 / 0.22);
-  --prisme-shadow-float: 0 1px 2px rgb(26 34 51 / 0.06), 0 24px 60px -24px rgb(26 34 51 / 0.34);
+  --phare-shadow-sheet: 0 1px 0 rgb(26 34 51 / 0.04), 0 12px 32px -18px rgb(26 34 51 / 0.22);
+  --phare-shadow-float: 0 1px 2px rgb(26 34 51 / 0.06), 0 24px 60px -24px rgb(26 34 51 / 0.34);
 
-  --vp-font-family-base: var(--prisme-sans);
+  --vp-font-family-base: var(--phare-sans);
   --vp-font-family-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
   --vp-c-bg: #f4f1ea;
@@ -79,11 +79,11 @@
 }
 
 .dark {
-  --prisme-paper: #0d1324;
-  --prisme-sheet: #141c32;
-  --prisme-accent-text: #f08a68;
-  --prisme-line: #242d47;
-  --prisme-line-strong: #34405f;
+  --phare-paper: #0d1324;
+  --phare-sheet: #141c32;
+  --phare-accent-text: #f08a68;
+  --phare-line: #242d47;
+  --phare-line-strong: #34405f;
 
   --facet-1: #ece8de;
   --facet-2: #c9d7f7;
@@ -95,8 +95,8 @@
   --ray-2: #e9b657;
   --ray-3: #9bb99f;
 
-  --prisme-shadow-sheet: 0 1px 0 rgb(0 0 0 / 0.2), 0 12px 32px -18px rgb(0 0 0 / 0.6);
-  --prisme-shadow-float: 0 1px 2px rgb(0 0 0 / 0.3), 0 24px 60px -20px rgb(0 0 0 / 0.75);
+  --phare-shadow-sheet: 0 1px 0 rgb(0 0 0 / 0.2), 0 12px 32px -18px rgb(0 0 0 / 0.6);
+  --phare-shadow-float: 0 1px 2px rgb(0 0 0 / 0.3), 0 24px 60px -20px rgb(0 0 0 / 0.75);
 
   --vp-c-bg: #0d1324;
   --vp-c-bg-alt: #0a0f1d;
@@ -142,7 +142,7 @@
 /* ─── Barre de navigation : le nom en serif ─── */
 .VPNavBarTitle .title {
   gap: 10px;
-  font-family: var(--prisme-serif);
+  font-family: var(--phare-serif);
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -156,7 +156,7 @@
 .vp-doc h1,
 .vp-doc h2,
 .vp-doc h3 {
-  font-family: var(--prisme-serif);
+  font-family: var(--phare-serif);
   font-weight: 500;
   letter-spacing: -0.015em;
 }
@@ -167,7 +167,7 @@
 .vp-doc h2 {
   font-size: 1.75rem;
   line-height: 1.2;
-  border-top-color: var(--prisme-line);
+  border-top-color: var(--phare-line);
 }
 .vp-doc h3 {
   font-size: 1.375rem;
@@ -192,7 +192,7 @@
 
 .vp-doc div[class*='language-'],
 .vp-doc .vp-code-group .tabs {
-  border: 1px solid var(--prisme-line);
+  border: 1px solid var(--phare-line);
 }
 .vp-doc .vp-code-group .tabs {
   border-bottom: 0;
@@ -203,7 +203,7 @@
 }
 @media (min-width: 640px) {
   .vp-doc div[class*='language-'] {
-    box-shadow: var(--prisme-shadow-sheet);
+    box-shadow: var(--phare-shadow-sheet);
   }
 }
 
@@ -218,10 +218,10 @@
 
 .vp-doc kbd {
   padding: 1px 6px;
-  border: 1px solid var(--prisme-line-strong);
+  border: 1px solid var(--phare-line-strong);
   border-bottom-width: 2px;
   border-radius: 5px;
-  background: var(--prisme-sheet);
+  background: var(--phare-sheet);
   font-family: inherit;
   font-size: 0.9em;
   font-weight: 600;

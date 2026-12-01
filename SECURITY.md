@@ -2,7 +2,7 @@
 
 ## Signaler une faille
 
-Merci de ne pas ouvrir d'issue publique pour une faille de sécurité. Utilisez le [signalement privé de GitHub](https://github.com/jules-crevoisier/prisme/security/advisories/new). Vous recevrez une réponse sous une semaine.
+Merci de ne pas ouvrir d'issue publique pour une faille de sécurité. Utilisez le [signalement privé de GitHub](https://github.com/jules-crevoisier/phare/security/advisories/new). Vous recevrez une réponse sous une semaine.
 
 ## Ce que fait le widget
 

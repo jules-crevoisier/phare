@@ -1,4 +1,4 @@
-# Contribuer à Prisme
+# Contribuer à Phare
 
 Merci de votre intérêt. Les correctifs, les traductions du menu et les retours de personnes qui utilisent des aides techniques sont particulièrement bienvenus.
 
@@ -31,4 +31,4 @@ Les tests utilisent Chromium : `npx playwright-core install chromium` s'il n'est
 
 Les textes sont dans `src/locales/<langue>.json`, la clé étant la phrase anglaise. `fr.json` est complet et sert de modèle.
 
-Le guide complet est sur le [site de documentation](https://jules-crevoisier.github.io/prisme/contribuer).
+Le guide complet est sur le [site de documentation](https://phare.srko.fr/contribuer).

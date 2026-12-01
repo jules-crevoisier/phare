@@ -1,25 +1,25 @@
 # API JavaScript
 
-Une fois chargé, le widget expose `window.Prisme` (et `window.Sienna`, pour les anciennes intégrations).
+Une fois chargé, le widget expose `window.Phare` (et `window.Sienna`, pour les anciennes intégrations).
 
 ```js
-window.Prisme.open();                    // ouvre le menu
-window.Prisme.close();                   // le ferme
-window.Prisme.reset();                   // remet tous les réglages à zéro
-await window.Prisme.translate("en");     // traduit la page
-await window.Prisme.restoreTranslation(); // revient au texte d'origine
-window.Prisme.destroy();                 // retire le widget et tous ses effets
-window.Prisme.version;                   // "3.0.0"
+window.Phare.open();                    // ouvre le menu
+window.Phare.close();                   // le ferme
+window.Phare.reset();                   // remet tous les réglages à zéro
+await window.Phare.translate("en");     // traduit la page
+await window.Phare.restoreTranslation(); // revient au texte d'origine
+window.Phare.destroy();                 // retire le widget et tous ses effets
+window.Phare.version;                   // "3.0.0"
 ```
 
 ## Être prévenu du chargement
 
 ```js
-document.addEventListener("prisme:ready", (event) => {
-  const prisme = event.detail;
+document.addEventListener("phare:ready", (event) => {
+  const phare = event.detail;
   document.querySelector("#lien-accessibilite").addEventListener("click", (e) => {
     e.preventDefault();
-    prisme.open();
+    phare.open();
   });
 });
 ```

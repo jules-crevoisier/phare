@@ -21,10 +21,10 @@ const props = withDefaults(defineProps<{
 </script>
 
 <template>
-  <div class="pr-frame" :class="`pr-frame--${props.device}`">
-    <div v-if="props.device === 'browser'" class="pr-frame-bar" aria-hidden="true">
-      <span class="pr-frame-dots"><i /><i /><i /></span>
-      <span class="pr-frame-address">{{ props.address }}</span>
+  <div class="ph-frame" :class="`ph-frame--${props.device}`">
+    <div v-if="props.device === 'browser'" class="ph-frame-bar" aria-hidden="true">
+      <span class="ph-frame-dots"><i /><i /><i /></span>
+      <span class="ph-frame-address">{{ props.address }}</span>
     </div>
     <img
       :src="withBase(props.src)"

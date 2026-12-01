@@ -3,13 +3,13 @@
 Deux façons de régler le widget, que l'on peut mélanger :
 
 - des **attributs** `data-asw-*` sur la balise script (prioritaires) ;
-- un objet **`window.PrismeConfig`** déclaré avant la balise.
+- un objet **`window.PhareConfig`** déclaré avant la balise.
 
 ```html
 <script>
-  window.PrismeConfig = { position: "left", color: "#22305a" };
+  window.PhareConfig = { position: "left", color: "#22305a" };
 </script>
-<script src="/assets/prisme/prisme.js" data-asw-statement="/accessibilite" defer></script>
+<script src="/assets/phare/phare.js" data-asw-statement="/accessibilite" defer></script>
 ```
 
 ::: info Ancien nom
@@ -18,7 +18,7 @@ Deux façons de régler le widget, que l'on peut mélanger :
 
 ## Toutes les options
 
-| Attribut | `PrismeConfig` | Par défaut | Rôle |
+| Attribut | `PhareConfig` | Par défaut | Rôle |
 |---|---|---|---|
 | `data-asw-lang` | `lang` | langue de la page | Langue du menu |
 | `data-asw-position` | `position` | `right` | Côté du bouton : `left` ou `right` |

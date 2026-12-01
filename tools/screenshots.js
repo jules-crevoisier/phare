@@ -47,10 +47,10 @@ function findChromium() {
 async function fresh(context, url) {
     const page = await context.newPage();
     await page.goto(url);
-    await page.waitForFunction(() => window.Prisme);
+    await page.waitForFunction(() => window.Phare);
     await page.evaluate(() => localStorage.clear());
     await page.reload();
-    await page.waitForFunction(() => window.Prisme);
+    await page.waitForFunction(() => window.Phare);
     return page;
 }
 
@@ -63,28 +63,28 @@ async function fresh(context, url) {
 
     // Accueil de la démo, menu ouvert.
     let page = await fresh(desktop, `${demo}index.html`);
-    await page.evaluate(() => window.Prisme.open());
+    await page.evaluate(() => window.Phare.open());
     await page.waitForTimeout(500);
     await page.screenshot({ path: path.join(OUT, "accueil.png") });
 
     // Contraste sombre sur l'article.
     page = await fresh(desktop, `${demo}actualites.html`);
-    await page.evaluate(() => window.Prisme.open());
+    await page.evaluate(() => window.Phare.open());
     await page.locator("#asw-widget-host").getByRole("radio", { name: "Contraste sombre" }).click();
-    await page.evaluate(() => window.Prisme.close());
+    await page.evaluate(() => window.Phare.close());
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(OUT, "contraste.png") });
-    await page.evaluate(() => window.Prisme.reset());
+    await page.evaluate(() => window.Phare.reset());
 
     // Profil Dyslexie : police, espacement, guide de lecture.
     page = await fresh(desktop, `${demo}actualites.html`);
-    await page.evaluate(() => window.Prisme.open());
+    await page.evaluate(() => window.Phare.open());
     await page.locator("#asw-widget-host").getByRole("button", { name: "Dyslexie" }).click();
-    await page.evaluate(() => window.Prisme.close());
+    await page.evaluate(() => window.Phare.close());
     await page.mouse.move(500, 520);
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(OUT, "dyslexie.png") });
-    await page.evaluate(() => window.Prisme.reset());
+    await page.evaluate(() => window.Phare.reset());
 
     // Liste des langues.
     page = await fresh(desktop, `${demo}index.html`);
@@ -94,7 +94,7 @@ async function fresh(context, url) {
 
     // Structure de la page.
     page = await fresh(desktop, `${demo}actualites.html`);
-    await page.evaluate(() => window.Prisme.open());
+    await page.evaluate(() => window.Phare.open());
     await page.locator("#asw-widget-host .nav-btn").click();
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(OUT, "structure.png") });
@@ -102,7 +102,7 @@ async function fresh(context, url) {
     // Téléphone, menu ouvert.
     const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "fr-FR" });
     page = await fresh(phone, `${demo}index.html`);
-    await page.evaluate(() => window.Prisme.open());
+    await page.evaluate(() => window.Phare.open());
     await page.waitForTimeout(500);
     await page.screenshot({ path: path.join(OUT, "mobile.png") });
 

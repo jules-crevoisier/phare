@@ -1,12 +1,12 @@
 # Architecture
 
-Prisme est écrit en TypeScript, sans framework ni dépendance, et assemblé par esbuild en un seul fichier.
+Phare est écrit en TypeScript, sans framework ni dépendance, et assemblé par esbuild en un seul fichier.
 
 ```
 src/
   entry.ts              démarrage, API publique, suivi des navigations (Turbo, routeurs)
   core/
-    config.ts           lecture des attributs data-asw-* et de window.PrismeConfig
+    config.ts           lecture des attributs data-asw-* et de window.PhareConfig
     state.ts            réglages : défauts, puis profils, puis choix manuels
     stats.ts            pixel de statistiques
     dom.ts              outils DOM partagés

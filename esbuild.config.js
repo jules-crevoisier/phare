@@ -1,6 +1,6 @@
 /**
  * Construction du widget.
- *   npm run build  → dist/prisme.js (minifié) + dist/locales/*.json
+ *   npm run build  → dist/phare.js (minifié) + dist/locales/*.json
  *   npm run watch  → reconstruit à chaque modification
  *   npm run demo   → sert le site de test sur http://localhost:5173
  */
@@ -82,12 +82,12 @@ const options = {
     sourcemap: true,
     target: ["es2019", "chrome90", "firefox90", "safari14"],
     format: "iife",
-    outfile: "dist/prisme.js",
+    outfile: "dist/phare.js",
     alias: { "@": "./src" },
     plugins: [cssAsText],
     legalComments: "none",
     banner: {
-        js: `/*! Prisme v${pkg.version} | MIT | ${pkg.homepage} */`
+        js: `/*! Phare v${pkg.version} | MIT | ${pkg.homepage} */`
     }
 };
 
@@ -100,14 +100,14 @@ async function main() {
             const { port } = await context.serve({ servedir: ".", port: 5173 });
             console.log(`Site de test : http://localhost:${port}/demo/`);
         } else {
-            console.log("Reconstruction automatique de dist/prisme.js…");
+            console.log("Reconstruction automatique de dist/phare.js…");
         }
         return;
     }
     const result = await esbuild.build({ ...options, metafile: true });
     const size = fs.statSync(options.outfile).size;
     const gzip = require("zlib").gzipSync(fs.readFileSync(options.outfile)).length;
-    console.log(`dist/prisme.js : ${(size / 1024).toFixed(1)} Ko (${(gzip / 1024).toFixed(1)} Ko gzip)`);
+    console.log(`dist/phare.js : ${(size / 1024).toFixed(1)} Ko (${(gzip / 1024).toFixed(1)} Ko gzip)`);
     if (process.argv.includes("--analyze")) {
         console.log(await esbuild.analyzeMetafile(result.metafile));
     }

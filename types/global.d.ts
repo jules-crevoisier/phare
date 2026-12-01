@@ -1,6 +1,7 @@
 // Configuration posée par la page hôte avant le script.
 interface Window {
+    PhareConfig?: Record<string, unknown>;
+    /** Anciens noms, toujours lus pour les intégrations existantes. */
     PrismeConfig?: Record<string, unknown>;
-    /** Ancien nom, toujours lu pour les intégrations de Sienna. */
     SiennaConfig?: Record<string, unknown>;
 }

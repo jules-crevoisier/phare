@@ -29,7 +29,7 @@ function layout({ file, title, body, scripts = "" }) {
     <link rel="icon" href="assets/logo.svg">
     <link rel="stylesheet" href="assets/site.css">
     <!-- Widget d'accessibilité : une seule ligne à ajouter dans le layout du site. -->
-    <script src="../dist/prisme.js" data-asw-statement="accessibilite.html" defer></script>
+    <script src="../dist/phare.js" data-asw-statement="accessibilite.html" defer></script>
 </head>
 <body>
     <nav class="skip-links" aria-label="Accès rapide">

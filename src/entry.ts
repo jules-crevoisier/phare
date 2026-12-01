@@ -2,9 +2,9 @@
  * Démarrage du widget, une seule fois par page.
  *
  * Intégration :
- *   <script src="prisme.js" data-asw-lang="fr" data-asw-position="right" defer></script>
- * ou window.PrismeConfig = { ... } avant le script.
- * L'API est exposée sous window.Prisme, et sous window.Sienna pour les anciennes intégrations.
+ *   <script src="phare.js" data-asw-lang="fr" data-asw-position="right" defer></script>
+ * ou window.PhareConfig = { ... } avant le script.
+ * L'API est exposée sous window.Phare, et sous window.Prisme et window.Sienna (anciens noms).
  */
 
 import { config, readConfig } from "@/core/config";
@@ -17,7 +17,7 @@ import { restore, resumeTranslation, translate } from "@/translate";
 import { debounce, setPageStyle } from "@/core/dom";
 import { trackLoad } from "@/core/stats";
 
-export interface PrismeApi {
+export interface PhareApi {
     open: () => void;
     close: () => void;
     reset: () => void;
@@ -31,11 +31,13 @@ let bodyObserver: MutationObserver | null = null;
 
 /** Lance le widget dès que le body existe. */
 async function boot(): Promise<void> {
-    if (window.Prisme) {
+    if (window.Phare) {
         // Script réexécuté (Turbo, chargement en double) : on remonte juste ce qui manque.
         recover();
         return;
     }
+    window.Phare = api;
+    // Anciens noms du projet, gardés pour les intégrations existantes.
     window.Prisme = api;
     window.Sienna = api;
     readConfig();
@@ -49,7 +51,7 @@ async function boot(): Promise<void> {
     resumeTranslation();
     watchNavigation();
     trackLoad();
-    document.dispatchEvent(new CustomEvent("prisme:ready", { detail: api }));
+    document.dispatchEvent(new CustomEvent("phare:ready", { detail: api }));
 }
 
 /**
@@ -94,11 +96,12 @@ function destroy(): void {
     destroyUI();
     unmountHost();
     bodyObserver?.disconnect();
+    delete window.Phare;
     delete window.Prisme;
     delete window.Sienna;
 }
 
-const api: PrismeApi = {
+const api: PhareApi = {
     open: openPanel,
     close: () => closePanel(),
     reset: resetSettings,
@@ -110,8 +113,9 @@ const api: PrismeApi = {
 
 declare global {
     interface Window {
-        Prisme?: PrismeApi;
-        Sienna?: PrismeApi;
+        Phare?: PhareApi;
+        Prisme?: PhareApi;
+        Sienna?: PhareApi;
     }
 }
 

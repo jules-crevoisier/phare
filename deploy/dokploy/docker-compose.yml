@@ -1,4 +1,4 @@
-# Site de Prisme sur Dokploy. Dokploy clone le dépôt, construit ce fichier et gère
+# Site de Phare sur Dokploy. Dokploy clone le dépôt, construit ce fichier et gère
 # le domaine et le HTTPS (Traefik) dans son interface. Voir README.md.
 
 services:

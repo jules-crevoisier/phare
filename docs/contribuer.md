@@ -1,12 +1,12 @@
 # Contribuer
 
-Prisme est libre (licence MIT) et les contributions sont bienvenues : correctifs, traductions du menu, retours de personnes qui utilisent des aides techniques.
+Phare est libre (licence MIT) et les contributions sont bienvenues : correctifs, traductions du menu, retours de personnes qui utilisent des aides techniques.
 
 ## Préparer l'environnement
 
 ```bash
-git clone https://github.com/jules-crevoisier/prisme.git
-cd prisme
+git clone https://github.com/jules-crevoisier/phare.git
+cd phare
 npm ci
 npm run demo        # site de démonstration sur http://localhost:5173/demo/
 ```
@@ -18,7 +18,7 @@ Le site de démonstration représente une commune fictive, « Valbrune ». Il r�
 ```bash
 npm run typecheck   # TypeScript strict
 npm run lint        # ESLint
-npm run build       # dist/prisme.js
+npm run build       # dist/phare.js
 npm test            # 33 tests de bout en bout (Playwright + axe-core)
 ```
 

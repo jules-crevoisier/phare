@@ -1,9 +1,9 @@
 # Statistiques d'utilisation
 
-Pour savoir quels outils servent vraiment, Prisme peut compter les usages avec un **pixel invisible** : à chaque action utile, il charge une image de 1 × 1 px sur l'adresse que vous indiquez, l'action étant passée dans l'adresse. Votre serveur n'a plus qu'à compter.
+Pour savoir quels outils servent vraiment, Phare peut compter les usages avec un **pixel invisible** : à chaque action utile, il charge une image de 1 × 1 px sur l'adresse que vous indiquez, l'action étant passée dans l'adresse. Votre serveur n'a plus qu'à compter.
 
 ```html
-<script src="/assets/prisme/prisme.js" data-asw-stats="/stats/prisme.gif" defer></script>
+<script src="/assets/phare/phare.js" data-asw-stats="/stats/phare.gif" defer></script>
 ```
 
 Sans `data-asw-stats`, rien n'est envoyé.
@@ -35,10 +35,10 @@ Côté serveur, ne conservez pas l'adresse IP. Dans ces conditions, ces mesures 
 ## Exemple avec Symfony
 
 ```php
-#[Route('/stats/prisme.gif', methods: ['GET'])]
+#[Route('/stats/phare.gif', methods: ['GET'])]
 public function pixel(Request $request, LoggerInterface $statsLogger): Response
 {
-    $statsLogger->info('prisme', array_intersect_key(
+    $statsLogger->info('phare', array_intersect_key(
         $request->query->all(),
         array_flip(['e', 'k', 'v', 's', 'l'])
     ));
@@ -56,10 +56,10 @@ public function pixel(Request $request, LoggerInterface $statsLogger): Response
 Sans application, Nginx peut écrire les appels dans un journal dédié et renvoyer une réponse vide :
 
 ```nginx
-log_format prisme '$time_iso8601 $arg_e $arg_k $arg_v $arg_s $arg_l';
+log_format phare '$time_iso8601 $arg_e $arg_k $arg_v $arg_s $arg_l';
 
-location = /stats/prisme.gif {
-    access_log /var/log/nginx/prisme.log prisme;
+location = /stats/phare.gif {
+    access_log /var/log/nginx/phare.log phare;
     add_header Cache-Control no-store;
     return 204;
 }

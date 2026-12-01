@@ -34,7 +34,7 @@ docker run -d -p 5000:5000 libretranslate/libretranslate --load-only fr,en,es,de
 ```
 
 ```html
-<script src="/assets/prisme/prisme.js"
+<script src="/assets/phare/phare.js"
         data-asw-translate-url="https://traduction.exemple.fr"
         defer></script>
 ```
@@ -46,7 +46,7 @@ Une adresse sans service explicite désigne LibreTranslate. Prévoyez 2 à 4 Go 
 Votre serveur reçoit les textes et appelle le moteur de son choix (DeepL, Azure, LibreTranslate…), avec une clé qui ne quitte jamais le serveur. C'est aussi l'endroit pour ajouter un cache ou des quotas.
 
 ```html
-<script src="/assets/prisme/prisme.js"
+<script src="/assets/phare/phare.js"
         data-asw-translate="endpoint"
         data-asw-translate-url="/api/traduction"
         defer></script>
@@ -65,7 +65,7 @@ Content-Type: application/json
 { "translations": ["Hello", "Procedures"] }
 ```
 
-## Comment Prisme traduit (LibreTranslate et route maison)
+## Comment Phare traduit (LibreTranslate et route maison)
 
 - Il relève les textes de la page, ainsi que les attributs `alt`, `title`, `placeholder`, `aria-label` et la valeur des boutons.
 - Il les envoie par lots (40 textes ou 3 500 caractères), trois requêtes au plus en même temps.

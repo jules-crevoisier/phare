@@ -1,4 +1,4 @@
-# Site de Prisme (présentation, documentation, démonstration) pour Dokploy.
+# Site de Phare (présentation, documentation, démonstration) pour Dokploy.
 # Deux étapes : construction (Node 22, npm ci, npm run docs:build) puis service
 # statique minimal avec Caddy. Contexte de build : la racine du dépôt.
 
@@ -7,11 +7,11 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-# Le site est servi à la racine de son domaine (et non sous /prisme/ comme sur GitHub Pages).
-ENV PRISME_BASE=/
+# Le site est servi à la racine de son domaine (et non sous /phare/ comme sur GitHub Pages).
+ENV PHARE_BASE=/
 RUN npm run docs:build \
  && test -f docs/.vitepress/dist/index.html \
- && test -f docs/.vitepress/dist/dist/prisme.js
+ && test -f docs/.vitepress/dist/dist/phare.js
 
 FROM caddy:2-alpine AS runtime
 # Utilisateur non privilégié ; Caddy écoute sur :8080, la capability de bind est inutile.
