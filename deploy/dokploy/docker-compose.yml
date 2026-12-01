@@ -1,0 +1,28 @@
+# Site de Prisme sur Dokploy. Dokploy clone le dépôt, construit ce fichier et gère
+# le domaine et le HTTPS (Traefik) dans son interface. Voir README.md.
+
+services:
+  site:
+    build:
+      context: ../..
+      dockerfile: deploy/dokploy/site.Dockerfile
+    restart: unless-stopped
+    expose:
+      - "8080"
+    networks:
+      - dokploy-network
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+networks:
+  dokploy-network:
+    external: true

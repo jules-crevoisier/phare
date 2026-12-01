@@ -5,7 +5,7 @@
 }
 
 .root {
-    --c: #1d4ed8;
+    --c: #1f3a8a;
     --c-ink: #fff;
     --bg: #fff;
     --bg-2: #f3f5f9;
@@ -908,10 +908,11 @@ kbd {
     top: 0;
     left: 0;
     right: 0;
-    height: 12px;
-    margin-top: -6px;
-    background: rgba(0, 0, 0, .85);
-    border-top: 3px solid #ffbf00;
+    height: 44px;
+    margin-top: -22px;
+    /* Bande translucide : elle souligne la ligne lue sans jamais la masquer. */
+    background: rgba(255, 191, 0, .16);
+    border-top: 3px solid #1a1a1a;
     border-bottom: 3px solid #ffbf00;
     will-change: transform;
 }

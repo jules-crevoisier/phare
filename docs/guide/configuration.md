@@ -24,7 +24,7 @@ Deux façons de régler le widget, que l'on peut mélanger :
 | `data-asw-position` | `position` | `right` | Côté du bouton : `left` ou `right` |
 | `data-asw-offset` | `offset` | `20,20` | Décalage du bouton par rapport au bord, en pixels |
 | `data-asw-size` | `size` | `56` | Diamètre du bouton, de 40 à 96 px |
-| `data-asw-color` | `color` | `#1d4ed8` | Couleur principale. Le texte posé dessus passe seul en blanc ou en noir pour rester lisible |
+| `data-asw-color` | `color` | `#1f3a8a` | Couleur principale. Le texte posé dessus passe seul en blanc ou en noir pour rester lisible |
 | `data-asw-statement` | `statementUrl` | — | Lien vers votre déclaration d'accessibilité, en pied du menu |
 | `data-asw-shortcut` | `shortcut` | `Ctrl+Alt+A` | Raccourci d'ouverture. Vide pour le désactiver |
 | `data-asw-translate` | `translateProvider` | `google` | `google`, `libretranslate`, `endpoint` ou `off` |

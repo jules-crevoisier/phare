@@ -1,14 +1,15 @@
 /**
- * Thème du site : le thème par défaut de VitePress, sans sa police Inter,
- * habillé de l'identité de Prisme et de la police Atkinson Hyperlegible
- * (dessinée pour les personnes malvoyantes, auto-hébergée).
+ * Thème du site : le thème par défaut de VitePress, sans sa police Inter, habillé de
+ * l'identité de Prisme — la même famille que Colombe (papier, encre bleu nuit,
+ * Newsreader et Instrument Sans auto-hébergées), avec le prisme de papier plié.
  */
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme-without-fonts'
 
-import '@fontsource/atkinson-hyperlegible/400.css'
-import '@fontsource/atkinson-hyperlegible/400-italic.css'
-import '@fontsource/atkinson-hyperlegible/700.css'
+// Polices auto-hébergées (licence SIL OFL 1.1).
+import '@fontsource-variable/instrument-sans'
+import '@fontsource-variable/newsreader/opsz.css'
+import '@fontsource-variable/newsreader/opsz-italic.css'
 
 import './style.css'
 import PrismeLanding from './components/PrismeLanding.vue'

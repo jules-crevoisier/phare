@@ -36,7 +36,6 @@ export default defineConfig({
   base,
   cleanUrls: true,
   useWebFonts: false,
-  lastUpdated: true,
   head,
 
   markdown: {
@@ -129,7 +128,6 @@ export default defineConfig({
 
     outline: { level: [2, 3], label: 'Sur cette page' },
     docFooter: { prev: 'Page précédente', next: 'Page suivante' },
-    lastUpdated: { text: 'Mis à jour le' },
     darkModeSwitchLabel: 'Apparence',
     lightModeSwitchTitle: 'Passer en mode clair',
     darkModeSwitchTitle: 'Passer en mode sombre',
@@ -143,9 +141,5 @@ export default defineConfig({
       linkText: "Revenir à l'accueil"
     },
 
-    footer: {
-      message: 'Publié sous licence MIT. Dérivé de <a href="https://github.com/bennyluk/Sienna-Accessibility-Widget">Sienna</a>, de Benny Luk.',
-      copyright: '© 2026 Jules Crevoisier'
-    }
   }
 })

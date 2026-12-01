@@ -44,7 +44,7 @@ export const config: Config = {
     position: "right",
     offset: [20, 20],
     size: 56,
-    color: "#1d4ed8",
+    color: "#1f3a8a",
     statementUrl: "",
     shortcut: "Ctrl+Alt+A",
     translateProvider: "google",

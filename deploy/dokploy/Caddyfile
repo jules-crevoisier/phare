@@ -1,0 +1,40 @@
+# Sert le site de Prisme (VitePress, docs/.vitepress/dist) derrière Traefik (Dokploy).
+# Traefik termine le TLS et transmet en HTTP : pas de HTTPS automatique ici,
+# pas d'API d'admin, rien à écrire sur disque (voir docker-compose.yml).
+
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	root * /srv/site
+	encode zstd gzip
+
+	# URLs « propres » de VitePress : /guide/installation -> guide/installation.html.
+	try_files {path} {path}.html {path}/index.html =404
+	file_server
+
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		# Le site n'a aucune ressource externe ; seule exception, la traduction Google
+		# du widget de démonstration, chargée quand le visiteur choisit une langue.
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: https://www.gstatic.com https://translate.googleapis.com https://translate.google.com https://www.google.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com; script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com; connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com; font-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+		-Server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

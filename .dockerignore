@@ -1,0 +1,10 @@
+node_modules
+docs/.vitepress/dist
+docs/.vitepress/cache
+docs/public/dist
+docs/public/demo
+dist
+tests/screenshots
+.git
+.claude
+.vscode
