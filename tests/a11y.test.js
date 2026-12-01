@@ -458,12 +458,17 @@ async function main() {
         await tab.evaluate(() => window.Prisme.open());
         const box = await tab.evaluate(() => {
             const rect = document.getElementById("asw-widget-host").shadowRoot.querySelector(".panel").getBoundingClientRect();
-            return { width: rect.width, scroll: document.documentElement.scrollWidth };
+            // Éléments de la page qui dépassent l'écran, pour expliquer un éventuel échec.
+            const wide = Array.from(document.body.querySelectorAll("*"))
+                .filter((el) => el.getBoundingClientRect().right > 376)
+                .slice(-3)
+                .map((el) => `${el.tagName.toLowerCase()}.${el.className} (${Math.round(el.getBoundingClientRect().right)} px)`);
+            return { width: rect.width, scroll: document.documentElement.scrollWidth, wide };
         });
         await tab.waitForTimeout(400);
         await tab.screenshot({ path: path.join(SHOTS, "mobile.png") });
         await mobile.close();
-        assert(box.width === 375, `largeur du menu : ${box.width}`);
+        assert(box.width === 375, `largeur du menu : ${box.width} ; dépassent : ${box.wide.join(", ")}`);
         assert(box.scroll <= 375, `largeur de page : ${box.scroll}`);
     });
     await test("menu en anglais : chargement du fichier de langue", async () => {
