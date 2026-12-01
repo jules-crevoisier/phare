@@ -1,13 +1,6 @@
-import { 
-    userSettings
-} from '@/globals/userSettings';
+import { applyAllSettings } from "@/runtime/applySettings";
 
-import adjustFontSize from "@/tools/adjustFontSize";
-import renderTools from "./renderTools";
-import enableContrast from '@/tools/enableContrast';
-
-export default function runAccessibility() {
-    adjustFontSize(userSettings?.fontSize);
-    renderTools();
-    enableContrast(userSettings?.states?.contrast);
+/** Réapplique les réglages enregistrés. */
+export default function runAccessibility(): void {
+    applyAllSettings();
 }

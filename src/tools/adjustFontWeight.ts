@@ -1,10 +1,10 @@
 import { injectToolCSS } from "../utils/cssGenerator";
-import { ALL_ELEMENT_SELECTORS } from "../enum/Selectors";
+import { ALL_ELEMENT_SELECTORS, PAGE_ROOT } from "../enum/Selectors";
 import IToolConfig from "../types/IToolConfig";
 
 export const adjustFontWeightConfig: IToolConfig = {
     id: "font-weight",
-    selector: `html`,
+    selector: PAGE_ROOT,
     childrenSelector: ALL_ELEMENT_SELECTORS,
     styles: {
         'font-weight': '700'

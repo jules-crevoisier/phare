@@ -4,7 +4,7 @@ import IToolConfig from "../types/IToolConfig";
 export const stopAnimationsConfig: IToolConfig = {
     id: "stop-animations",
     selector: `html`,
-    childrenSelector: ['*'],
+    childrenSelector: ['*:not(#asw-widget-host)'],
     styles: {
         'transition': 'none',
         'animation-fill-mode': 'forwards',

@@ -19,6 +19,11 @@ export const ICON_SELECTOR = [
   'ri',                   // Remix Icon
 ]
 
+export const WIDGET_HOST_ID = "asw-widget-host";
+
+/** Racine de la page, hors widget, pour les styles qui se transmettent aux enfants. */
+export const PAGE_ROOT = `body > :not(#${WIDGET_HOST_ID})`;
+
 export const NOT_ICON_SELECTORS = `*:not(${ICON_SELECTOR.map(s => `.${s}`).join(',')})`;
 
 export const ALL_ELEMENT_SELECTORS = ['', NOT_ICON_SELECTORS];

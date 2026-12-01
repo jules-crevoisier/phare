@@ -13,12 +13,26 @@
     box-sizing: border-box !important;
 }
 
+:host {
+    all: initial;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    pointer-events: none;
+}
+
+.asw-menu-btn,
+.asw-menu,
+.asw-overlay,
+.asw-menu-root {
+    pointer-events: auto;
+}
+
 .asw-menu-btn {
     position: fixed;
     z-index: 500000;
     left: 30px;
     bottom: 30px;
-    box-shadow: 0 5px 15px 0 rgb(37 44 97 / 15%), 0 2px 4px 0 rgb(93 100 148 / 20%);
     transition: transform .2s ease;
     border-radius: 50%;
     align-items: center;
@@ -27,11 +41,10 @@
     height: 58px;
     display: flex;
     cursor: pointer;
-    border: 3px solid white !important;
-    outline: 5px solid #0048ff!important;
+    border: 0 !important;
     text-decoration: none !important;
-    background: rgb(50,108,255) !important;
-    background: linear-gradient(96deg, rgba(50,108,255,1) 0%, rgba(0,72,255,1) 100%) !important;
+    background: #0054ff !important;
+    box-shadow: 0 8px 22px rgba(0, 84, 255, 0.28);
 }
 
 .asw-menu-btn svg {
@@ -46,6 +59,16 @@
 
 .asw-menu-btn:hover {
     transform: scale(1.05);
+}
+
+:host(.asw-oversized) .asw-menu-btn {
+    width: 74px;
+    height: 74px;
+}
+
+.asw-menu-btn:focus-visible {
+    outline: 3px solid #ffbf00 !important;
+    outline-offset: 4px !important;
 }
 
 @media only screen and (max-width: 768px) {

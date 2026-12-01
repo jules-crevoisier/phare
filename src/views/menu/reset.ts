@@ -1,11 +1,12 @@
 import { saveUserSettings, userSettings } from "@/globals/userSettings";
-import runAccessibility from "./runAccessibility";
+import { applyAllSettings } from "@/runtime/applySettings";
+import ProfileManager from "@/profiles/ProfileManager";
 
-export default function reset() {
-    document?.querySelectorAll(".asw-selected")?.forEach(el => el?.classList?.remove("asw-selected"))
-
-    userSettings.states = {};
-    runAccessibility();
-
+/** Remet la page et le menu dans leur état d'origine. */
+export default function reset(): void {
+    userSettings.states = { fontSize: 1 };
+    userSettings.fontSize = 1;
+    ProfileManager.getInstance().clear();
+    applyAllSettings();
     saveUserSettings();
 }
