@@ -4,6 +4,8 @@
  * Tout est mémorisé par origine dans le stockage local.
  */
 
+import { track } from "@/core/stats";
+
 export type ColorMode = "" | "dark" | "light" | "high" | "invert" | "mono" | "low-sat" | "high-sat";
 export type FontMode = "" | "readable" | "dyslexic";
 export type AlignMode = "" | "left" | "center" | "right";
@@ -119,6 +121,9 @@ export function subscribe(listener: (settings: Settings) => void): () => void {
  */
 export function update(patch: Partial<Settings>): void {
     manual = { ...manual, ...patch };
+    for (const [key, value] of Object.entries(patch)) {
+        track("setting", key, String(value));
+    }
     commit();
 }
 
@@ -133,6 +138,7 @@ export function setProfile(id: string, active: boolean): void {
     if (!PROFILES[id]) {
         return;
     }
+    track("profile", id, active ? "on" : "off");
     profiles = profiles.filter((profile) => profile !== id);
     if (active) {
         profiles.push(id);
@@ -156,6 +162,7 @@ export function updatePrefs(patch: Partial<WidgetPrefs>): void {
 
 /** Revient aux réglages d'origine, sans toucher aux préférences du widget. */
 export function resetSettings(): void {
+    track("reset");
     manual = {};
     profiles = [];
     commit();

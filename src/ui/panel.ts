@@ -16,6 +16,7 @@ import {
 import { getDirection, getLanguage, MENU_LANGUAGES, setLanguage, t } from "@/i18n";
 import { speechSupported } from "@/features/speech";
 import { getHeadings, getLandmarks, getLinks, goTo, StructureItem } from "@/features/structure";
+import { track } from "@/core/stats";
 import { translationEnabled } from "@/translate";
 import { buildTranslateButton, closeTranslatePopup, placeTranslateButton } from "./translateButton";
 import { radioGroup, row, section, Sync, switchRow, toggleTile } from "./controls";
@@ -80,6 +81,7 @@ export function openPanel(): void {
         placeWidget();
     }
     closeTranslatePopup();
+    track("open");
     open = true;
     panel.hidden = false;
     launcher.setAttribute("aria-expanded", "true");
@@ -366,6 +368,7 @@ function buildNavigation(): HTMLElement {
     );
     button.addEventListener("click", () => {
         view = "structure";
+        track("structure");
         buildPanel();
         panel?.querySelector<HTMLElement>(".back")?.focus();
     });
@@ -384,6 +387,7 @@ function buildPreferences(): HTMLElement {
     select.addEventListener("change", () => {
         void setLanguage(select.value).then((code) => {
             updatePrefs({ lang: code });
+            track("menu-language", code);
             renderUI();
             getRoot()?.getElementById(selectId)?.focus();
             announce(t("Menu language changed"));
@@ -417,6 +421,7 @@ function buildPreferences(): HTMLElement {
         const hide = h("button", { type: "button", class: "btn ghost" }, iconElement("eyeOff"), t("Hide the button"));
         hide.addEventListener("click", () => {
             updatePrefs({ hidden: true });
+            track("hide");
             closePanel(false);
             placeWidget();
             announce(`${t("Button hidden. Press")} ${shortcutLabel()} ${t("to show it again.")}`);

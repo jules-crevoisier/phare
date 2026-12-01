@@ -404,6 +404,53 @@ async function main() {
         assert(!sent.some((text) => /Réinitialiser|Taille du texte|Masque de lecture/.test(text)), "des textes du menu ont été envoyés");
     });
 
+    console.log("\nStatistiques");
+    await test("pixel anonyme : chargement, ouverture, outil, profil ; rien avec Do Not Track", async () => {
+        const hits = [];
+        const tab = await context.newPage();
+        await tab.addInitScript(() => {
+            window.SiennaConfig = { statsUrl: "/stats.gif" };
+            sessionStorage.clear();
+        });
+        await tab.route("**/stats.gif*", async (route) => {
+            hits.push({ url: new URL(route.request().url()), headers: route.request().headers() });
+            await route.fulfill({ status: 204 });
+        });
+        await tab.goto(`${base}/demo/index.html`);
+        await tab.waitForFunction(() => window.Sienna);
+        await tab.evaluate(() => window.Sienna.open());
+        await clickTile(tab, "Surligner les liens");
+        await clickTile(tab, "Dyslexie");
+        await tab.evaluate(() => window.Sienna.reset());
+        await tab.waitForTimeout(300);
+        await tab.close();
+        const events = hits.map((hit) => [hit.url.searchParams.get("e"), hit.url.searchParams.get("k"), hit.url.searchParams.get("v")].filter(Boolean).join(":"));
+        assert(events.includes("load") && events.includes("open"), events.join(", "));
+        assert(events.includes("setting:links:true"), events.join(", "));
+        assert(events.includes("profile:dyslexia:on"), events.join(", "));
+        assert(events.includes("reset"), events.join(", "));
+        assert(hits.every((hit) => !hit.headers.cookie && !hit.headers.referer), "cookie ou référent envoyé");
+        assert(hits.every((hit) => hit.url.searchParams.get("s") === "127.0.0.1"), "nom de site absent");
+
+        const dnt = await browser.newContext();
+        const quiet = await dnt.newPage();
+        let count = 0;
+        await quiet.addInitScript(() => {
+            Object.defineProperty(navigator, "doNotTrack", { get: () => "1" });
+            window.SiennaConfig = { statsUrl: "/stats.gif" };
+        });
+        await quiet.route("**/stats.gif*", async (route) => {
+            count++;
+            await route.fulfill({ status: 204 });
+        });
+        await quiet.goto(`${base}/demo/index.html`);
+        await quiet.waitForFunction(() => window.Sienna);
+        await quiet.evaluate(() => window.Sienna.open());
+        await quiet.waitForTimeout(200);
+        await dnt.close();
+        assert(count === 0, `${count} appel(s) malgré Do Not Track`);
+    });
+
     console.log("\nAffichage");
     await test("mobile 375 px : menu plein écran, pas de défilement horizontal", async () => {
         const mobile = await browser.newContext({ viewport: { width: 375, height: 740 }, locale: "fr-FR", isMobile: true, hasTouch: true });

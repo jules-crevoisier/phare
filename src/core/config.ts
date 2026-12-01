@@ -35,6 +35,8 @@ export interface Config {
     localesUrl: string;
     /** Nonce CSP à poser sur les balises style injectées. */
     nonce: string;
+    /** Adresse du pixel de statistiques. Vide = aucune statistique. */
+    statsUrl: string;
 }
 
 export const config: Config = {
@@ -51,7 +53,8 @@ export const config: Config = {
     translateLanguages: [],
     dyslexicFontUrl: "",
     localesUrl: "",
-    nonce: ""
+    nonce: "",
+    statsUrl: ""
 };
 
 /** Script qui a chargé le widget, mémorisé au démarrage (currentScript n'existe plus ensuite). */
@@ -98,6 +101,7 @@ export function readConfig(): Config {
     merged.translateKey = attr("translate-key") ?? merged.translateKey;
     merged.dyslexicFontUrl = attr("dyslexic-font") ?? merged.dyslexicFontUrl;
     merged.localesUrl = attr("locales") ?? merged.localesUrl ?? "";
+    merged.statsUrl = attr("stats") ?? merged.statsUrl ?? "";
 
     const languages = attr("translate-languages");
     if (languages) {

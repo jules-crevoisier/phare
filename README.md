@@ -44,6 +44,7 @@ Par attribut `data-asw-*` sur la balise script, ou par `window.SiennaConfig = { 
 | `data-asw-translate-languages` | `translateLanguages` | 54 langues | Liste de codes, par exemple `en,es,ar,uk` |
 | `data-asw-dyslexic-font` | `dyslexicFontUrl` | — | Fichier woff2 d'OpenDyslexic. Sans lui, la police dyslexie utilise Comic Sans MS ou Verdana |
 | `data-asw-locales` | `localesUrl` | à côté du script | Dossier des fichiers de langue |
+| `data-asw-stats` | `statsUrl` | — | Adresse du pixel de statistiques. Sans elle, rien n'est envoyé |
 
 ## Fonctions
 
@@ -96,6 +97,45 @@ Avec `libretranslate` et `endpoint`, le widget :
 
 Pour qu'une zone ne soit jamais traduite, ajoutez-lui `translate="no"` ou la classe `notranslate`.
 
+## Statistiques d'utilisation
+
+Avec `data-asw-stats="/stats/accessibilite.gif"`, le widget charge une image invisible de 1 × 1 px à chaque action utile. L'action est passée en paramètres de l'adresse :
+
+| `e` (événement) | `k` (objet) | `v` (valeur) |
+|---|---|---|
+| `load` : widget affiché (une fois par session de navigation) | | |
+| `open` : menu ouvert | | |
+| `setting` : réglage modifié | `fontScale`, `color`, `links`… | `1.2`, `dark`, `true`… |
+| `profile` : profil activé ou coupé | `vision`, `dyslexia`… | `on` / `off` |
+| `reset`, `structure`, `hide` | | |
+| `translate` : page traduite | code de langue | |
+| `menu-language` : langue du menu changée | code de langue | |
+
+Chaque appel porte aussi `s` (nom du site, sans le chemin de la page), `l` (langue de la page) et `r` (valeur aléatoire contre le cache).
+
+**Vie privée** : pas de cookie (requête anonyme), pas d'identifiant, pas d'adresse de page, pas de référent. Rien n'est envoyé si le navigateur demande de ne pas être suivi (Do Not Track ou Global Privacy Control). Côté serveur, ne conservez pas l'adresse IP. Dans ces conditions, ces statistiques restent anonymes et ne demandent pas de bandeau de consentement : vérifiez-le quand même avec votre délégué à la protection des données.
+
+Exemple de point d'arrivée Symfony, qui compte les événements dans les journaux :
+
+```php
+#[Route('/stats/accessibilite.gif', methods: ['GET'])]
+public function pixel(Request $request, LoggerInterface $statsLogger): Response
+{
+    $statsLogger->info('a11y', array_intersect_key(
+        $request->query->all(),
+        array_flip(['e', 'k', 'v', 's', 'l'])
+    ));
+
+    return new Response(
+        base64_decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'),
+        200,
+        ['Content-Type' => 'image/gif', 'Cache-Control' => 'no-store']
+    );
+}
+```
+
+Une simple requête SQL ou un tableau Grafana sur ces journaux montre ensuite les outils les plus utilisés, les profils choisis et les langues demandées.
+
 ## API JavaScript
 
 ```js
@@ -130,7 +170,7 @@ npm run demo        # site de test : http://localhost:5173/demo/
 npm run build       # dist/sienna.js + dist/locales/
 npm run typecheck
 npm run lint
-npm test            # 32 tests de bout en bout (axe-core, clavier, outils, traduction, mobile)
+npm test            # 33 tests de bout en bout (axe-core, clavier, outils, traduction, mobile)
 ```
 
 Le site de test (`demo/`) représente une commune fictive, « Valbrune ». Il contient une page d'accueil (bandeau défilant, carrousel, GIF animé, FAQ), un formulaire avec validation, un long article (tableaux, citations, abréviations, passage en anglais), une application à une page qui imite Angular, et une déclaration d'accessibilité. Les pages sont générées par `node tools/make-demo.js` et le GIF par `node tools/make-gif.js`.

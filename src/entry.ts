@@ -14,6 +14,7 @@ import { isMounted, unmountHost } from "@/ui/host";
 import { closePanel, destroyUI, openPanel, renderUI } from "@/ui/panel";
 import { restore, resumeTranslation, translate } from "@/translate";
 import { debounce, setPageStyle } from "@/core/dom";
+import { trackLoad } from "@/core/stats";
 
 export interface SiennaApi {
     open: () => void;
@@ -45,6 +46,7 @@ async function boot(): Promise<void> {
     renderUI();
     resumeTranslation();
     watchNavigation();
+    trackLoad();
     document.dispatchEvent(new CustomEvent("sienna:ready", { detail: api }));
 }
 

@@ -4,6 +4,7 @@
 
 import { config } from "@/core/config";
 import { getPrefs, updatePrefs } from "@/core/state";
+import { track } from "@/core/stats";
 import { restorePage, translatePage } from "./domTranslator";
 import { googleRestore, googleSavedLanguage, googleTranslate } from "./google";
 import { baseLanguage, PAGE_LANGUAGES } from "./languages";
@@ -59,8 +60,9 @@ export function onTranslation(listener: (state: TranslationState) => void): () =
  * Traduit la page et retient le choix pour les pages suivantes.
  *
  * @param lang - Langue cible
+ * @param count - Compter l'action dans les statistiques (pas lors d'une reprise automatique)
  */
-export async function translate(lang: string): Promise<void> {
+export async function translate(lang: string, count = true): Promise<void> {
     if (!translationEnabled() || !lang) {
         return;
     }
@@ -72,6 +74,9 @@ export async function translate(lang: string): Promise<void> {
             await translatePage(lang, (done, total) => emit({ done, total }));
         }
         updatePrefs({ translateTo: lang });
+        if (count) {
+            track("translate", lang);
+        }
         emit({ status: "done" });
     } catch (error) {
         emit({ status: "error", error: error instanceof Error ? error.message : String(error) });
@@ -100,7 +105,7 @@ export function resumeTranslation(): void {
     if (!saved) {
         return;
     }
-    void translate(GOOGLE_BACK[saved] ?? saved);
+    void translate(GOOGLE_BACK[saved] ?? saved, false);
 }
 
 /**
