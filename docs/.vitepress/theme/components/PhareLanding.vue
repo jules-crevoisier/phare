@@ -39,7 +39,7 @@ const selfFacts = [
   },
   {
     title: 'Vérifié à chaque modification',
-    text: '33 tests de bout en bout : audit axe-core WCAG 2.2 AA, clavier, mobile, traduction. Zéro violation, ou la modification ne passe pas.'
+    text: '34 tests de bout en bout : audit axe-core WCAG 2.2 AA, clavier, mobile, traduction. Zéro violation, ou la modification ne passe pas.'
   }
 ]
 

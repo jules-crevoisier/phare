@@ -64,7 +64,7 @@ npm run demo        # site de démonstration : http://localhost:5173/demo/
 npm run build       # dist/phare.js + dist/locales/
 npm run typecheck
 npm run lint
-npm test            # 33 tests de bout en bout (Playwright + axe-core)
+npm test            # 34 tests de bout en bout (Playwright + axe-core)
 npm run docs:dev    # site de documentation
 ```
 

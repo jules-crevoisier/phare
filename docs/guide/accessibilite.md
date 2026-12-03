@@ -35,7 +35,7 @@ Un menu d'accessibilité doit être accessible lui-même. Voici comment Phare s'
 
 ## Vérification
 
-Chaque modification passe une suite de 33 tests de bout en bout (Playwright + axe-core) :
+Chaque modification passe une suite de 34 tests de bout en bout (Playwright + axe-core) :
 
 - l'audit **axe-core WCAG 2.2 AA** des pages de démonstration, du menu ouvert, de la vue « structure » et de la liste des langues : **0 violation** ;
 - le clavier : raccourci, piège du focus, <kbd>Échap</kbd>, flèches ;

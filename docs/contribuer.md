@@ -19,7 +19,7 @@ Le site de démonstration représente une commune fictive, « Valbrune ». Il r�
 npm run typecheck   # TypeScript strict
 npm run lint        # ESLint
 npm run build       # dist/phare.js
-npm test            # 33 tests de bout en bout (Playwright + axe-core)
+npm test            # 34 tests de bout en bout (Playwright + axe-core)
 ```
 
 Les tests utilisent Chromium. S'il n'est pas trouvé, installez-le avec `npx playwright-core install chromium`, ou indiquez son chemin dans `CHROMIUM_PATH`.
