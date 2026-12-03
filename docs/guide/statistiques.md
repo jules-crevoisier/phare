@@ -1,6 +1,6 @@
 # Statistiques d'utilisation
 
-Pour savoir quels outils servent vraiment, Phare peut compter les usages avec un **pixel invisible** : à chaque action utile, il charge une image de 1 × 1 px sur l'adresse que vous indiquez, l'action étant passée dans l'adresse. Votre serveur n'a plus qu'à compter.
+Pour savoir quels outils servent vraiment, Phare peut compter les usages avec un **pixel invisible** : à chaque action utile, il envoie une requête GET à l'adresse que vous indiquez (un GIF de 1 × 1 px, par exemple), l'action étant passée dans l'adresse. Votre serveur n'a plus qu'à compter.
 
 ```html
 <script src="/assets/phare/phare.js" data-asw-stats="/stats/phare.gif" defer></script>
@@ -26,7 +26,7 @@ Chaque appel porte aussi `s` (nom du site, sans le chemin), `l` (langue de la pa
 
 ## Vie privée
 
-- Aucun cookie : la requête est anonyme (`crossorigin="anonymous"`).
+- Aucun cookie : la requête part avec `credentials: "omit"`, même vers le site lui-même (son cookie de session ne part pas).
 - Aucun identifiant, aucune adresse de page, aucun référent.
 - Rien n'est envoyé si le navigateur demande de ne pas être suivi (Do Not Track ou Global Privacy Control).
 

@@ -11,7 +11,7 @@ Rien n'est chargé ni envoyé tant que le visiteur n'a pas choisi une langue. So
 | `google` (par défaut) | Rien | Chez Google |
 | `libretranslate` | Un serveur LibreTranslate | Chez vous |
 | `endpoint` | Une route sur votre serveur | Là où votre route l'envoie |
-| `off` | — | Nulle part : le bouton disparaît |
+| `off` (ou `false`, `none`, `0`) | — | Nulle part : ni bouton, ni script Google, aucune requête |
 
 ### Google
 

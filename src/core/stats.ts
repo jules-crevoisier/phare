@@ -2,10 +2,11 @@
  * Statistiques d'utilisation, par pixel invisible.
  *
  * Chaque action utile (ouverture du menu, outil activé, profil, traduction)
- * charge une image de 1 × 1 px sur l'adresse configurée, avec l'action en
- * paramètres. Le serveur n'a qu'à compter les appels.
+ * appelle l'adresse configurée (un GIF de 1 × 1 px, par exemple), avec l'action
+ * en paramètres. Le serveur n'a qu'à compter les appels.
  *
- * Respect de la vie privée : aucun cookie (requête anonyme), aucun identifiant,
+ * Respect de la vie privée : aucun cookie (credentials: "omit", y compris vers
+ * le site lui-même), aucun identifiant,
  * aucune adresse de page (seulement le nom du site), pas de référent, et rien
  * n'est envoyé si le navigateur demande de ne pas être suivi (DNT ou GPC).
  */
@@ -36,12 +37,18 @@ export function track(event: string, key = "", value = ""): void {
     // Empêche le navigateur ou un proxy de servir le pixel depuis son cache.
     params.set("r", Math.random().toString(36).slice(2, 10));
 
-    const pixel = new Image(1, 1);
-    pixel.crossOrigin = "anonymous";
-    pixel.referrerPolicy = "no-referrer";
-    pixel.decoding = "async";
     const separator = config.statsUrl.includes("?") ? "&" : "?";
-    pixel.src = `${config.statsUrl}${separator}${params.toString()}`;
+    // Une simple requête GET vers le pixel, sans aucun cookie, même vers le site
+    // lui-même (une balise img enverrait le cookie de session de l'application).
+    // no-cors : la réponse est ignorée, aucun en-tête CORS n'est nécessaire.
+    void fetch(`${config.statsUrl}${separator}${params.toString()}`, {
+        method: "GET",
+        mode: "no-cors",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        cache: "no-store",
+        keepalive: true
+    }).catch(() => undefined);
 }
 
 /** Compte un affichage du widget, une seule fois par session de navigation. */

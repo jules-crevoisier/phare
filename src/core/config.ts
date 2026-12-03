@@ -130,15 +130,19 @@ export function readConfig(): Config {
  * Choisit le service de traduction. Une adresse fournie sans service explicite
  * désigne un serveur LibreTranslate.
  *
+ * « off » supprime la traduction : ni bouton, ni script Google, ni requête.
+ *
  * @param raw - Valeur demandée
  * @param url - Adresse configurée
  * @returns Service connu
  */
-function readProvider(raw: string | undefined, url: string): TranslateProvider {
-    if (raw === "google" || raw === "libretranslate" || raw === "endpoint" || raw === "off") {
-        return raw;
+function readProvider(raw: unknown, url: string): TranslateProvider {
+    // Accepte aussi translateProvider: false en JavaScript, et "false", "none", "0" en attribut.
+    const value = raw === undefined || raw === null ? "" : String(raw).trim().toLowerCase();
+    if (value === "google" || value === "libretranslate" || value === "endpoint" || value === "off") {
+        return value;
     }
-    if (raw === "none" || raw === "false") {
+    if (value === "none" || value === "false" || value === "0" || value === "non") {
         return "off";
     }
     return url ? "libretranslate" : "google";

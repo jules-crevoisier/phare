@@ -69,7 +69,7 @@ Le widget injecte deux balises `<style>` : une dans son Shadow DOM, une dans le 
 
 - Avec un **nonce**, passez-le : `data-asw-nonce="…"`. Sans attribut, le widget reprend le nonce d'une autre balise script de la page.
 - Avec la **traduction Google**, autorisez `translate.google.com`, `translate.googleapis.com` et `translate-pa.googleapis.com` dans `script-src` et `connect-src`. Voir [Traduction](./traduction).
-- Avec les **statistiques**, autorisez l'adresse du pixel dans `img-src`.
+- Avec les **statistiques**, autorisez l'adresse du pixel dans `connect-src`.
 
 ## Compatibilité
 

@@ -405,6 +405,30 @@ async function main() {
         assert(!sent.some((text) => /Réinitialiser|Taille du texte|Masque de lecture/.test(text)), "des textes du menu ont été envoyés");
     });
 
+    await test("traduction coupée (translateProvider: false) : pas de bouton, aucun appel à Google", async () => {
+        const tab = await context.newPage();
+        const external = [];
+        tab.on("request", (request) => {
+            if (!request.url().startsWith(base)) {
+                external.push(request.url());
+            }
+        });
+        await tab.addInitScript(() => {
+            window.PhareConfig = { translateProvider: false };
+            document.cookie = "googtrans=/fr/en; path=/";
+        });
+        await tab.goto(`${base}/demo/index.html`);
+        await tab.waitForFunction(() => window.Phare);
+        await tab.evaluate(() => window.Phare.translate("en"));
+        await tab.waitForTimeout(500);
+        const button = await tab.evaluate(() => Boolean(document.getElementById("asw-widget-host").shadowRoot.querySelector(".lang-btn")));
+        const h1 = await tab.evaluate(() => document.querySelector("h1").textContent);
+        await tab.close();
+        assert(!button, "le bouton de traduction est affiché");
+        assert(external.length === 0, `requêtes externes : ${external.join(", ")}`);
+        assert(h1 === "Bienvenue à Valbrune", `titre modifié : ${h1}`);
+    });
+
     console.log("\nStatistiques");
     await test("pixel anonyme : chargement, ouverture, outil, profil ; rien avec Do Not Track", async () => {
         const hits = [];
