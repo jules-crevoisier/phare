@@ -2,7 +2,7 @@
 
 ## 1. Récupérer le script
 
-Téléchargez la dernière version depuis les [releases GitHub](https://github.com/jules-crevoisier/phare/releases), ou construisez-la :
+Téléchargez la dernière version depuis les [releases GitHub](https://github.com/jules-crevoisier/phare/releases) : l'archive `phare-<version>.zip` contient un dossier `phare/` avec le script et ses fichiers de langue, prêt à copier. Ou construisez-la :
 
 ```bash
 git clone https://github.com/jules-crevoisier/phare.git

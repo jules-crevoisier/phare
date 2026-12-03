@@ -1,6 +1,6 @@
 {
   "name": "phare-accessibilite",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Phare : widget d'accessibilité libre, léger et conforme WCAG 2.2 AA, à ajouter en une ligne sur n'importe quel site.",
   "main": "dist/phare.js",
   "unpkg": "dist/phare.js",
@@ -33,7 +33,6 @@
     "axe-core": "^4.14.1",
     "esbuild": "0.25.1",
     "eslint": "^9.38.0",
-    "html-minifier": "^4.0.0",
     "playwright-core": "^1.65.1",
     "typescript-eslint": "^8.46.1",
     "vitepress": "^1.6.4"

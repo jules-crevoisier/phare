@@ -1,5 +1,17 @@
 # Journal des versions
 
+## 3.0.1 — 2026-12-03
+
+### Corrections
+
+- Statistiques : le pixel n'envoie plus aucun cookie, même quand il pointe vers le site lui-même.
+- `translateProvider: false` (ou `"none"`) retire le bouton de traduction et coupe tout appel à Google.
+
+### Maintenance
+
+- Chaque tag `vX.Y.Z` publie une release GitHub avec `phare.js` et une archive (zip, tar.gz) contenant les fichiers de langue.
+- Dépendances de développement mises à jour (`npm audit fix`), `html-minifier` retiré.
+
 ## 3.0.0 — 2026-12-01
 
 Première version de Phare (publiée un temps sous le nom de Prisme), réécriture complète de Sienna 2.

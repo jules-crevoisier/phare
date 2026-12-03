@@ -1,0 +1,44 @@
+# Publie une version : à chaque tag vX.Y.Z, le widget est contrôlé, construit,
+# puis joint à une release GitHub (script seul, et archives avec les langues).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - name: Chromium pour les tests
+        run: npx playwright-core install --with-deps chromium
+      - run: npm test
+      - name: Fichiers de la version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          mkdir -p livraison/phare
+          cp dist/phare.js livraison/
+          cp -r dist/phare.js dist/locales livraison/phare/
+          (cd livraison && zip -qr "phare-$version.zip" phare && tar -czf "phare-$version.tar.gz" phare)
+          ls -l livraison
+      - name: Release GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # Notes : la section de cette version dans CHANGELOG.md.
+          awk -v v="$version" '$0 ~ "^## " v " " {on=1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --title "Phare $version" --notes-file notes.md \
+            livraison/phare.js "livraison/phare-$version.zip" "livraison/phare-$version.tar.gz"
