@@ -59,6 +59,7 @@ function findChromium() {
     }
     const candidates = [
         "/opt/pw-browsers/chromium",
+        "/ms-playwright",
         path.join(process.env.LOCALAPPDATA ?? "", "ms-playwright"),
         path.join(process.env.HOME ?? "", ".cache", "ms-playwright")
     ];
